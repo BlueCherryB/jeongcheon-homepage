@@ -23,12 +23,16 @@ const geistMono = Geist_Mono({
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const isProduction = process.env.NODE_ENV === "production";
 
+const homeTitle = "법률사무소 정천 | 형사·민사 전문 김찬협 변호사";
+
 export const metadata: Metadata = {
   // Always resolve canonical/OG URLs against the production domain, even on
   // preview deployments, so search engines never index workers.dev hosts.
   metadataBase: new URL(getProductionSiteUrl()),
   title: {
-    default: "법률사무소 정천",
+    // Homepage title: brand first (keeps the site name consistent for search
+    // engines), then practice areas and attorney name.
+    default: homeTitle,
     template: "%s",
   },
   description:
@@ -50,7 +54,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "법률사무소 정천",
+    title: homeTitle,
     description:
       "법률사무소 정천은 대한변호사협회 등록 형사·민사 전문 김찬협 변호사가 직접 상담하는 법률사무소입니다. 형사, 민사, 이혼·가사 등 다양한 법률 분쟁에서 의뢰인의 상황을 정확히 분석하고 최적의 해결 방안을 제시합니다. 모든 사건은 대표 변호사가 직접 검토하며, 충분한 상담과 체계적인 대응으로 의뢰인과 끝까지 함께합니다.",
     url: "/",
