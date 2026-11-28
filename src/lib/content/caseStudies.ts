@@ -1,17 +1,10 @@
 import { cache } from "react";
 
 import {
-  CaseStudyMappingError,
   mapNullableSanityCaseStudyDetail,
   mapSanityCaseStudyListItems,
   mapSanityCaseStudySlugs,
 } from "@/lib/content/caseStudyMappers";
-import {
-  getLocalCaseStudies,
-  getLocalCaseStudyBySlug,
-  getLocalCaseStudySlugs,
-  getLocalFeaturedCaseStudies,
-} from "@/lib/content/localCaseStudies";
 import type {
   CaseStudyDetail,
   CaseStudyListItem,
@@ -21,79 +14,34 @@ async function getCmsCaseStudyApi() {
   return import("@/lib/cms/caseStudies");
 }
 
-function uniqueSlugs(slugs: string[]): string[] {
-  return Array.from(new Set(slugs));
-}
+// Sanity is the only source of published case studies. CMS errors are not
+// swallowed: a failed build keeps the previous deployment live, and a failed
+// ISR regeneration keeps serving the last good page. The local draft data in
+// src/data/cases.ts must never be served, because it duplicates real cases.
 
 export const getCaseStudies = cache(async (): Promise<CaseStudyListItem[]> => {
-  try {
-    const { getPublishedCaseStudies } = await getCmsCaseStudyApi();
-    const caseStudies = mapSanityCaseStudyListItems(
-      await getPublishedCaseStudies(),
-    );
+  const { getPublishedCaseStudies } = await getCmsCaseStudyApi();
 
-    return caseStudies.length > 0 ? caseStudies : getLocalCaseStudies();
-  } catch (error) {
-    if (error instanceof CaseStudyMappingError) {
-      throw error;
-    }
-
-    return getLocalCaseStudies();
-  }
+  return mapSanityCaseStudyListItems(await getPublishedCaseStudies());
 });
 
 export const getFeaturedCaseStudies = cache(async (): Promise<CaseStudyListItem[]> => {
-  try {
-    const { getFeaturedCaseStudies: getFeaturedSanityCaseStudies } =
-      await getCmsCaseStudyApi();
-    const caseStudies = mapSanityCaseStudyListItems(
-      await getFeaturedSanityCaseStudies(),
-    );
+  const { getFeaturedCaseStudies: getFeaturedSanityCaseStudies } =
+    await getCmsCaseStudyApi();
 
-    return caseStudies;
-  } catch (error) {
-    if (error instanceof CaseStudyMappingError) {
-      throw error;
-    }
-
-    return getLocalFeaturedCaseStudies();
-  }
+  return mapSanityCaseStudyListItems(await getFeaturedSanityCaseStudies());
 });
 
 export const getCaseStudyBySlug = cache(async (
   slug: string,
 ): Promise<CaseStudyDetail | null> => {
-  try {
-    const { getPublishedCaseStudyBySlug } = await getCmsCaseStudyApi();
-    const caseStudy = mapNullableSanityCaseStudyDetail(
-      await getPublishedCaseStudyBySlug(slug),
-    );
+  const { getPublishedCaseStudyBySlug } = await getCmsCaseStudyApi();
 
-    return caseStudy ?? getLocalCaseStudyBySlug(slug);
-  } catch (error) {
-    if (error instanceof CaseStudyMappingError) {
-      return getLocalCaseStudyBySlug(slug);
-    }
-
-    return getLocalCaseStudyBySlug(slug);
-  }
+  return mapNullableSanityCaseStudyDetail(await getPublishedCaseStudyBySlug(slug));
 });
 
 export const getCaseStudySlugs = cache(async (): Promise<string[]> => {
-  const localSlugs = getLocalCaseStudySlugs();
+  const { getPublishedCaseStudySlugs } = await getCmsCaseStudyApi();
 
-  try {
-    const { getPublishedCaseStudySlugs } = await getCmsCaseStudyApi();
-    const sanitySlugs = mapSanityCaseStudySlugs(
-      await getPublishedCaseStudySlugs(),
-    );
-
-    return uniqueSlugs([...sanitySlugs, ...localSlugs]);
-  } catch (error) {
-    if (error instanceof CaseStudyMappingError) {
-      throw error;
-    }
-
-    return localSlugs;
-  }
+  return mapSanityCaseStudySlugs(await getPublishedCaseStudySlugs());
 });
