@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const isProduction = process.env.NODE_ENV === "production";
 
-const homeTitle = "법률사무소 정천 | 문정역 형사·민사 전문 김찬협 변호사";
+const homeTitle = "법률사무소 정천 | 형사·민사 전문 김찬협 변호사";
 
 export const metadata: Metadata = {
   // Always resolve canonical/OG URLs against the production domain, even on
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(getProductionSiteUrl()),
   title: {
     // Homepage title: brand first (keeps the site name consistent for search
-    // engines), then location, practice areas and attorney name.
+    // engines), then practice areas and attorney name.
     default: homeTitle,
     template: "%s",
   },
