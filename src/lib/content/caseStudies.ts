@@ -35,7 +35,14 @@ export const getFeaturedCaseStudies = cache(async (): Promise<CaseStudyListItem[
 export const getCaseStudyBySlug = cache(async (
   slug: string,
 ): Promise<CaseStudyDetail | null> => {
-  const { getPublishedCaseStudyBySlug } = await getCmsCaseStudyApi();
+  const { getPublishedCaseStudyBySlug, isValidCaseStudySlug } =
+    await getCmsCaseStudyApi();
+
+  // A malformed slug (e.g. "/cases/rss.xml") cannot exist in Sanity: treat it
+  // as not found instead of letting the slug assertion surface as a 500.
+  if (!isValidCaseStudySlug(slug)) {
+    return null;
+  }
 
   return mapNullableSanityCaseStudyDetail(await getPublishedCaseStudyBySlug(slug));
 });
