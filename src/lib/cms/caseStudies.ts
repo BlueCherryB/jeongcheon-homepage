@@ -17,8 +17,12 @@ import type {
 
 const caseStudySlugPattern = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
 
+export function isValidCaseStudySlug(slug: string): boolean {
+  return caseStudySlugPattern.test(slug);
+}
+
 export function assertValidCaseStudySlug(slug: string): void {
-  if (!caseStudySlugPattern.test(slug)) {
+  if (!isValidCaseStudySlug(slug)) {
     throw new TypeError(
       "Case Study slug must use lowercase letters, numbers, hyphens, and underscores only.",
     );
