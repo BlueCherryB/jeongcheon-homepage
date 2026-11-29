@@ -394,6 +394,25 @@ export const caseStudy = defineType({
         'ChatGPT 등에서 작성한 완성된 글을 그대로 붙여넣을 수 있습니다. 이 필드가 입력된 경우 공개 상세 페이지에서는 기존 분할 본문보다 우선 사용합니다.',
     }),
     defineField({
+      name: 'summary',
+      title: '목록 요약',
+      type: 'text',
+      rows: 3,
+      // Shown in both tabs so it can be filled in for simple-writing and
+      // legacy split-body cases alike.
+      group: ['simpleWriting', 'basic'],
+      description:
+        '선택 항목입니다. 입력하면 수행 사례 목록·홈 화면 카드에 이 문구가 먼저 표시되고, SEO 탭의 설명이 비어 있으면 검색 결과 설명으로도 쓰입니다. 비워두면 본문 첫 문단이 자동으로 사용됩니다. 1~2문장, 120자 안팎을 권장합니다.',
+      validation: (Rule) => [
+        Rule.custom((value) =>
+          value === undefined || value.trim().length > 0
+            ? true
+            : '공백만 입력할 수는 없습니다. 내용을 모두 지우거나 요약 문장을 입력해주세요.',
+        ),
+        Rule.max(220).warning('목록에는 220자까지만 표시되고 나머지는 생략됩니다.'),
+      ],
+    }),
+    defineField({
       name: 'rawSource',
       title: '원문 내용',
       type: 'text',
