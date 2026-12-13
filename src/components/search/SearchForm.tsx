@@ -60,7 +60,7 @@ export function SearchForm({
         }
         className={[
           "min-w-0 flex-1 bg-transparent px-4 text-[#111B36] outline-none placeholder:text-zinc-400 sm:px-5",
-          isHero ? "h-14 text-[15px] sm:h-16 sm:text-base" : "h-13 text-sm sm:text-base",
+          isHero ? "h-11 text-[15px] sm:h-13 sm:text-base" : "h-13 text-sm sm:text-base",
         ].join(" ")}
       />
       <button
