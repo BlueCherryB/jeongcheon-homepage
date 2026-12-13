@@ -11,14 +11,14 @@ type LegalArticleListProps = {
 export function LegalArticleList({articles}: LegalArticleListProps) {
   if (articles.length === 0) {
     return (
-      <p className="border-y border-[#E8E2D7] py-16 text-center text-[#111B36]/65">
+      <p className="border-y border-[#E3E8EF] py-16 text-center text-[#102B52]/65">
         해당 분야의 법률 정보가 아직 없습니다.
       </p>
     );
   }
 
   return (
-    <div className="border-t border-[#D8D1C5]">
+    <div className="border-t border-[#D3D9E2]">
       {articles.map((article) => {
         const imageUrl = getSanityImageUrl(article.coverImage, {
           width: 480,
@@ -26,7 +26,7 @@ export function LegalArticleList({articles}: LegalArticleListProps) {
         });
 
         return (
-          <article key={article.slug} className="border-b border-[#E8E2D7]">
+          <article key={article.slug} className="border-b border-[#E3E8EF]">
             <Link
               href={`/legal-info/${article.slug}`}
               className={[
@@ -39,10 +39,10 @@ export function LegalArticleList({articles}: LegalArticleListProps) {
                 .join(" ")}
             >
               <div className="min-w-0">
-                <div className="flex items-center text-sm font-semibold text-[#9F7F37]">
+                <div className="flex items-center text-sm font-semibold text-[#8C6A2C]">
                   <span>{article.categoryLabel}</span>
                 </div>
-                <h2 className="mt-4 text-2xl font-semibold leading-snug text-[#111B36] transition-colors group-hover:text-[#9F7F37] sm:text-[28px]">
+                <h2 className="mt-4 text-2xl font-semibold leading-snug text-[#102B52] transition-colors group-hover:text-[#8C6A2C] sm:text-[28px]">
                   {article.title}
                 </h2>
                 <p
@@ -55,7 +55,7 @@ export function LegalArticleList({articles}: LegalArticleListProps) {
                 >
                   {article.excerpt}
                 </p>
-                <span className="mt-5 inline-flex items-center text-sm font-semibold text-[#111B36] transition-colors group-hover:text-[#C8980A]">
+                <span className="mt-5 inline-flex items-center text-sm font-semibold text-[#102B52] transition-colors group-hover:text-[#6F5422]">
                   자세히 보기
                   <span
                     aria-hidden="true"
@@ -67,7 +67,7 @@ export function LegalArticleList({articles}: LegalArticleListProps) {
               </div>
 
               {imageUrl ? (
-                <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#E8E2D7] bg-[#FAF8F4]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[#E3E8EF] bg-[#FAFBFC]">
                   <Image
                     src={imageUrl}
                     alt={article.coverImage?.alt ?? "법률 정보 표지 이미지"}

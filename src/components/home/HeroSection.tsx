@@ -11,38 +11,45 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="home-hero-title"
-      className="relative isolate overflow-hidden bg-[#0F172A]"
+      className="relative isolate overflow-hidden bg-white"
     >
-      <Image
-        src={hero.image.src}
-        alt={hero.image.alt}
-        fill
-        preload
-        sizes="100vw"
-        className="-z-20 object-cover object-[67%_center] lg:object-[center_85%]"
-      />
       {/*
-        Below lg the copy spans most of the width, so the whole image is dimmed.
-        From lg the left 40% is near-solid navy and the photo shows on the right.
+        Below lg the photo is a band under the copy; from lg it fills the hero
+        and starts 10vw in, so the office building sits right of centre.
       */}
+      <div className="absolute inset-x-0 bottom-0 -z-20 h-64 sm:h-80 lg:inset-y-0 lg:left-[10vw] lg:h-auto">
+        <Image
+          src={hero.image.src}
+          alt={hero.image.alt}
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover object-[55%_60%] lg:object-[0%_85%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white to-transparent lg:hidden"
+        />
+      </div>
+      {/* From lg: solid white for the left 40%, then a soft fade until 66%. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,23,42,0.84)_0%,rgba(15,23,42,0.9)_50%,rgba(15,23,42,0.62)_100%)] lg:bg-[linear-gradient(90deg,rgba(15,23,42,0.96)_0%,rgba(15,23,42,0.96)_40%,rgba(15,23,42,0.58)_55%,rgba(15,23,42,0.12)_78%,rgba(15,23,42,0.1)_100%)]"
+        className="absolute inset-0 -z-10 hidden lg:block lg:bg-[linear-gradient(90deg,#ffffff_0%,#ffffff_40%,rgba(255,255,255,0.65)_50%,rgba(255,255,255,0.32)_58%,rgba(255,255,255,0)_66%)]"
       />
 
-      <Container size="wide" className="flex min-h-[520px] items-center py-16 sm:min-h-[580px] sm:py-20 lg:min-h-[max(640px,calc(100svh-5.5rem))]">
+      <Container size="wide" className="flex min-h-[640px] items-start pb-64 pt-14 sm:min-h-[760px] sm:pb-[22rem] sm:pt-20 lg:min-h-[max(640px,calc(100svh-5.5rem))] lg:items-center lg:py-20">
         <div className="w-full">
           <Eyebrow>{hero.eyebrow}</Eyebrow>
 
           <h1
             id="home-hero-title"
-            className="font-chosun mt-6 text-[38px] font-normal leading-[1.3] tracking-[-0.02em] text-white sm:mt-8 sm:text-[56px] lg:text-[64px]"
+            className="font-chosun mt-6 text-[38px] font-normal leading-[1.3] tracking-[-0.02em] text-[#102B52] sm:mt-8 sm:text-[56px] lg:text-[64px]"
           >
             <span className="block">{hero.title}</span>
-            <span className="block text-[#C8A96A]">{hero.titleAccent}</span>
+            <span className="block text-[#8C6A2C]">{hero.titleAccent}</span>
           </h1>
 
-          <p className="mt-6 whitespace-pre-line break-keep text-[15px] leading-[1.8] text-white/85 sm:mt-7 sm:text-lg">
+          <p className="mt-6 whitespace-pre-line break-keep text-[15px] leading-[1.8] text-[#3A4A60] sm:mt-7 sm:text-lg">
             {hero.description}
           </p>
 

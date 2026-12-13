@@ -32,7 +32,7 @@ export default async function AttorneyPage() {
 
   return (
     <>
-      <main className="bg-white text-[#111B36]">
+      <main className="bg-white text-[#102B52]">
         <JsonLdScript
           id="attorney-structured-data"
           data={buildAttorneyPageStructuredData()}

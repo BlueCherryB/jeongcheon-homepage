@@ -51,26 +51,26 @@ function ConsultationInfoItem({
   supportingText,
 }: ConsultationInfoItemProps) {
   return (
-    <div className="flex gap-4 border-b border-[#E8E2D7] py-5 last:border-b-0">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#E8E2D7] bg-[#FAF8F4] text-[#C8A96A]">
+    <div className="flex gap-4 border-b border-[#E3E8EF] py-5 last:border-b-0">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#E3E8EF] bg-[#FAFBFC] text-[#8C6A2C]">
         <InfoIcon icon={icon} />
       </div>
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-[#C8A96A]">{label}</p>
+        <p className="text-sm font-semibold text-[#8C6A2C]">{label}</p>
         {href ? (
           <a
             href={href}
-            className="mt-1 block break-words text-lg font-semibold text-[#111B36] hover:text-[#9F7F37] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
+            className="mt-1 block break-words text-lg font-semibold text-[#102B52] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
           >
             {value}
           </a>
         ) : (
-          <p className="mt-1 break-keep text-lg font-semibold text-[#111B36]">
+          <p className="mt-1 break-keep text-lg font-semibold text-[#102B52]">
             {value}
           </p>
         )}
         {supportingText ? (
-          <p className="mt-1 text-sm leading-6 text-[#111B36]/65">
+          <p className="mt-1 text-sm leading-6 text-[#102B52]/65">
             {supportingText}
           </p>
         ) : null}
@@ -81,25 +81,25 @@ function ConsultationInfoItem({
 
 export function ConsultationSection() {
   return (
-    <section id="consultation" className="scroll-mt-8 bg-[#FBFBFA]">
+    <section id="consultation" className="scroll-mt-8 bg-[#FAFBFC]">
       <Container className="py-24 lg:py-28">
         <div className="text-center">
           <Eyebrow align="center">상담 안내</Eyebrow>
-          <h2 className="font-chosun mx-auto mt-9 max-w-4xl text-[28px] font-normal leading-[1.45] tracking-[-0.02em] text-[#111B36] sm:text-[34px] lg:text-[38px]">
+          <h2 className="font-chosun mx-auto mt-9 max-w-4xl text-[28px] font-normal leading-[1.45] tracking-[-0.02em] text-[#102B52] sm:text-[34px] lg:text-[38px]">
             <span className="block sm:inline">변호사가 직접 듣고,</span>
             <span aria-hidden="true" className="hidden sm:inline">
               {" "}
             </span>
             <span className="block sm:inline">직접 답합니다.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-7 text-[#111B36]/80 sm:text-[17px] lg:text-lg">
+          <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-7 text-[#102B52]/80 sm:text-[17px] lg:text-lg">
             전화로 사건 내용을 간단히 말씀해 주시면
             <br className="sm:hidden" /> 상담 일정을 안내해 드립니다.
           </p>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[0.46fr_0.54fr] lg:items-stretch">
-          <div className="flex h-full flex-col justify-center rounded-[22px] border border-[#E8E2D7] bg-white px-7 py-8 shadow-[0_18px_54px_rgba(17,27,54,0.05)] sm:px-8 lg:py-10">
+          <div className="flex h-full flex-col justify-center rounded-[22px] border border-[#E3E8EF] bg-white px-7 py-8 shadow-[0_18px_54px_rgba(17,27,54,0.05)] sm:px-8 lg:py-10">
             <div>
               <ConsultationInfoItem
                 icon="phone"
@@ -134,9 +134,9 @@ export function ConsultationSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="네이버 지도에서 법률사무소 정천 위치 보기"
-              className="group block rounded-[22px] border border-[#E8E2D7] bg-white p-3 shadow-[0_18px_54px_rgba(17,27,54,0.06)] transition-colors hover:border-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] lg:flex-1"
+              className="group block rounded-[22px] border border-[#E3E8EF] bg-white p-3 shadow-[0_18px_54px_rgba(17,27,54,0.06)] transition-colors hover:border-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] lg:flex-1"
             >
-              <div className="relative aspect-[1086/1448] overflow-hidden rounded-[16px] bg-[#F3EEE6] sm:hidden">
+              <div className="relative aspect-[1086/1448] overflow-hidden rounded-[16px] bg-[#F1F4F8] sm:hidden">
                 <Image
                   src="/images/map-jeong-cheon-mobile.png"
                   alt={officeContact.mapImage.alt}
@@ -145,7 +145,7 @@ export function ConsultationSection() {
                   className="object-cover"
                 />
               </div>
-              <div className="relative hidden aspect-[3/2] overflow-hidden rounded-[16px] bg-[#F3EEE6] sm:block lg:h-full lg:aspect-auto">
+              <div className="relative hidden aspect-[3/2] overflow-hidden rounded-[16px] bg-[#F1F4F8] sm:block lg:h-full lg:aspect-auto">
                 <Image
                   src={officeContact.mapImage.src}
                   alt={officeContact.mapImage.alt}
@@ -155,7 +155,7 @@ export function ConsultationSection() {
                 />
               </div>
             </a>
-            <p className="mt-3 text-sm text-[#111B36]/60">
+            <p className="mt-3 text-sm text-[#102B52]/60">
               지도를 클릭하시면 네이버 지도로 이동합니다.
             </p>
           </div>

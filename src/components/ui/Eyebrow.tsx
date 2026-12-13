@@ -31,7 +31,7 @@ export function Eyebrow({ children, align = "left", className }: EyebrowProps) {
         .join(" ")}
     >
       <span aria-hidden="true" className={leadingLineClassName} />
-      <p className="shrink-0 text-[15px] font-semibold tracking-wide text-[#C8A96A] sm:text-[18px] lg:text-[20px]">
+      <p className="shrink-0 text-[15px] font-semibold tracking-wide text-[#8C6A2C] sm:text-[18px] lg:text-[20px]">
         {children}
       </p>
       <span aria-hidden="true" className={lineClassName} />

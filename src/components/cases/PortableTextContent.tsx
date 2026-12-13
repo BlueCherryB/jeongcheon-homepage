@@ -78,7 +78,7 @@ function renderMarkedText(
       return (
         <a
           href={markDef.href}
-          className="font-semibold text-[#111B36] underline decoration-[#C8A96A]/60 underline-offset-4 transition-colors hover:text-[#9F7F37]"
+          className="font-semibold text-[#102B52] underline decoration-[#C8A96A]/60 underline-offset-4 transition-colors hover:text-[#8C6A2C]"
         >
           {content}
         </a>
@@ -106,7 +106,7 @@ function getBlockString(block: CaseStudyPortableTextBlock, property: string): st
 }
 
 function headingColor(tone: PortableTextContentProps["tone"]): string {
-  return tone === "caseStudy" ? "text-[#18181B]" : "text-[#111B36]";
+  return tone === "caseStudy" ? "text-[#18181B]" : "text-[#102B52]";
 }
 
 function ArticleBlock({
@@ -128,8 +128,8 @@ function ArticleBlock({
     const ListTag = listItem === "number" ? "ol" : "ul";
     const listClassName =
       listItem === "number"
-        ? "ml-5 list-outside list-decimal space-y-2.5 pl-1 marker:text-[#C8A96A]"
-        : "ml-5 list-outside list-disc space-y-2.5 pl-1 marker:text-[#C8A96A]";
+        ? "ml-5 list-outside list-decimal space-y-2.5 pl-1 marker:text-[#8C6A2C]"
+        : "ml-5 list-outside list-disc space-y-2.5 pl-1 marker:text-[#8C6A2C]";
 
     return (
       <ListTag className={`${className} ${listClassName}`}>
@@ -184,8 +184,8 @@ function ParagraphBlock({
     const ListTag = listItem === "number" ? "ol" : "ul";
     const listClassName =
       listItem === "number"
-        ? "ml-5 list-outside list-decimal space-y-2.5 pl-1 marker:text-[#C8A96A]"
-        : "ml-5 list-outside list-disc space-y-2.5 pl-1 marker:text-[#C8A96A]";
+        ? "ml-5 list-outside list-decimal space-y-2.5 pl-1 marker:text-[#8C6A2C]"
+        : "ml-5 list-outside list-disc space-y-2.5 pl-1 marker:text-[#8C6A2C]";
 
     return (
       <ListTag className={listClassName}>

@@ -72,10 +72,10 @@ export function CaseDetailSection({
   children,
 }: CaseDetailSectionProps) {
   return (
-    <section className="grid gap-4 border-b border-[#E8E2D7] py-8 last:border-b-0 lg:grid-cols-[150px_minmax(0,1fr)] lg:gap-10 lg:py-12">
-      <div className="flex min-w-0 items-center gap-3 lg:block lg:border-r lg:border-[#E8E2D7] lg:pr-7">
+    <section className="grid gap-4 border-b border-[#E3E8EF] py-8 last:border-b-0 lg:grid-cols-[150px_minmax(0,1fr)] lg:gap-10 lg:py-12">
+      <div className="flex min-w-0 items-center gap-3 lg:block lg:border-r lg:border-[#E3E8EF] lg:pr-7">
         <MobileCaseSectionNumber number={number} />
-        <div className="hidden h-12 w-12 items-center justify-center rounded-full border border-[#E8E2D7] bg-[#FAF8F4] text-[#C8A96A] lg:flex">
+        <div className="hidden h-12 w-12 items-center justify-center rounded-full border border-[#E3E8EF] bg-[#FAFBFC] text-[#8C6A2C] lg:flex">
           <SectionIcon icon={icon} />
         </div>
         <h2 className="font-chosun min-w-0 break-words text-[22px] font-semibold leading-snug text-[#18181B] lg:mt-5 lg:break-keep lg:text-xl lg:leading-7 lg:tracking-[-0.02em]">

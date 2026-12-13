@@ -28,8 +28,8 @@ function SectionTitle({
 }) {
   return (
     <div>
-      <p className="text-sm font-semibold text-[#C8A96A]">{eyebrow}</p>
-      <h2 className="font-chosun mt-3 text-[32px] font-normal tracking-[-0.02em] text-[#111B36]">
+      <p className="text-sm font-semibold text-[#8C6A2C]">{eyebrow}</p>
+      <h2 className="font-chosun mt-3 text-[32px] font-normal tracking-[-0.02em] text-[#102B52]">
         {title}
       </h2>
     </div>
@@ -60,11 +60,11 @@ function CertificateSection({ area }: { area: PracticeArea }) {
   }
 
   return (
-    <div className="mx-auto mt-10 max-w-5xl border-t border-[#E8E2D7] pt-8 text-center">
-      <h3 className="font-chosun text-[26px] font-normal tracking-[-0.02em] text-[#111B36]">
+    <div className="mx-auto mt-10 max-w-5xl border-t border-[#E3E8EF] pt-8 text-center">
+      <h3 className="font-chosun text-[26px] font-normal tracking-[-0.02em] text-[#102B52]">
         {certificate.heading}
       </h3>
-      <div className="mx-auto mt-6 w-full max-w-[380px] overflow-hidden rounded-[12px] border border-[#E8E2D7] bg-white p-2 shadow-[0_14px_34px_rgba(17,27,54,0.08)] sm:max-w-[440px]">
+      <div className="mx-auto mt-6 w-full max-w-[380px] overflow-hidden rounded-[12px] border border-[#E3E8EF] bg-white p-2 shadow-[0_14px_34px_rgba(17,27,54,0.08)] sm:max-w-[440px]">
         <Image
           src={certificate.imageSrc}
           alt={certificate.imageAlt}
@@ -85,23 +85,23 @@ export function PracticeDetailPage({
   const casesHref = buildCasesHref({ category: area.category, page: 1 });
 
   return (
-    <main className="bg-white text-[#111B36]">
-      <section className="bg-[#FAF8F4]">
+    <main className="bg-white text-[#102B52]">
+      <section className="bg-[#FAFBFC]">
         <Container className="py-20 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-[0.6fr_0.4fr] lg:items-center">
             <div>
-              <p className="text-base font-semibold tracking-wide text-[#C8A96A]">
+              <p className="text-base font-semibold tracking-wide text-[#8C6A2C]">
                 {area.eyebrow}
               </p>
-              <h1 className="font-chosun mt-5 text-[46px] font-normal leading-tight tracking-[-0.02em] text-[#111B36] sm:text-[58px]">
+              <h1 className="font-chosun mt-5 text-[46px] font-normal leading-tight tracking-[-0.02em] text-[#102B52] sm:text-[58px]">
                 {area.title}
               </h1>
-              <p className="mt-6 max-w-2xl break-keep text-lg leading-8 text-[#111B36]/72">
+              <p className="mt-6 max-w-2xl break-keep text-lg leading-8 text-[#102B52]/72">
                 {area.summary}
               </p>
             </div>
             <div className="hidden justify-start sm:flex lg:justify-end">
-              <div className="flex h-44 w-44 items-center justify-center rounded-full border border-[#E8E2D7] bg-white text-[#C8A96A] shadow-[0_18px_48px_rgba(17,27,54,0.06)]">
+              <div className="flex h-44 w-44 items-center justify-center rounded-full border border-[#E3E8EF] bg-white text-[#8C6A2C] shadow-[0_18px_48px_rgba(17,27,54,0.06)]">
                 <PracticeAreaIcon type={area.icon} className="h-24 w-24" />
               </div>
             </div>
@@ -109,7 +109,7 @@ export function PracticeDetailPage({
         </Container>
       </section>
 
-      <section className="border-y border-[#E8E2D7] bg-white">
+      <section className="border-y border-[#E3E8EF] bg-white">
         <Container className="py-5">
           <nav aria-label="업무 분야 이동">
             <ul className="flex flex-wrap gap-3">
@@ -124,8 +124,8 @@ export function PracticeDetailPage({
                       className={[
                         "inline-flex min-w-24 items-center justify-center rounded-full border px-6 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]",
                         isActive
-                          ? "border-[#111B36] bg-[#111B36] text-white"
-                          : "border-[#D8D1C5] bg-white text-[#111B36] hover:border-[#C8A96A] hover:text-[#9F7F37]",
+                          ? "border-[#102B52] bg-[#102B52] text-white"
+                          : "border-[#D3D9E2] bg-white text-[#102B52] hover:border-[#C8A96A] hover:text-[#8C6A2C]",
                       ].join(" ")}
                     >
                       {item.title}
@@ -142,8 +142,8 @@ export function PracticeDetailPage({
         <Container className="py-18 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr]">
             <SectionTitle eyebrow="Overview" title="사건을 이해하는 방식" />
-            <div className="space-y-5 break-keep text-base leading-8 text-[#111B36]/72">
-              <h2 className="font-chosun text-[25px] font-normal leading-[1.55] tracking-[-0.02em] text-[#111B36] sm:text-[28px] sm:leading-normal">
+            <div className="space-y-5 break-keep text-base leading-8 text-[#102B52]/72">
+              <h2 className="font-chosun text-[25px] font-normal leading-[1.55] tracking-[-0.02em] text-[#102B52] sm:text-[28px] sm:leading-normal">
                 {area.introductionTitle}
               </h2>
               {area.introduction.map((paragraph) => (
@@ -154,14 +154,14 @@ export function PracticeDetailPage({
         </Container>
       </section>
 
-      <section className="bg-[#FAF8F4]">
+      <section className="bg-[#FAFBFC]">
         <Container className="py-18 lg:py-20">
           <SectionTitle eyebrow="Trust" title="전문성과 신뢰" />
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {area.trustItems.map((item) => (
-              <div key={item.title} className="rounded-[14px] border border-[#E8E2D7] bg-white p-6">
-                <p className="text-sm font-semibold text-[#C8A96A]">{item.title}</p>
-                <p className="mt-3 break-keep text-sm leading-7 text-[#111B36]/68">
+              <div key={item.title} className="rounded-[14px] border border-[#E3E8EF] bg-white p-6">
+                <p className="text-sm font-semibold text-[#8C6A2C]">{item.title}</p>
+                <p className="mt-3 break-keep text-sm leading-7 text-[#102B52]/68">
                   {item.description}
                 </p>
               </div>
@@ -176,9 +176,9 @@ export function PracticeDetailPage({
           <SectionTitle eyebrow="Services" title="주요 서비스" />
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {area.services.map((service) => (
-              <div key={service.title} className="border-t border-[#E8E2D7] pt-5">
-                <p className="font-semibold text-[#111B36]">{service.title}</p>
-                <p className="mt-2 break-keep text-sm leading-7 text-[#111B36]/65">
+              <div key={service.title} className="border-t border-[#E3E8EF] pt-5">
+                <p className="font-semibold text-[#102B52]">{service.title}</p>
+                <p className="mt-2 break-keep text-sm leading-7 text-[#102B52]/65">
                   {service.description}
                 </p>
               </div>
@@ -187,17 +187,17 @@ export function PracticeDetailPage({
         </Container>
       </section>
 
-      <section className="bg-[#FAF8F4]">
+      <section className="bg-[#FAFBFC]">
         <Container className="py-18 lg:py-20">
           <SectionTitle eyebrow="Process" title="진행 절차" />
           <ol className="mt-8 grid gap-4 md:grid-cols-4">
             {area.process.map((step, index) => (
-              <li key={step.title} className="rounded-[14px] border border-[#E8E2D7] bg-white p-6">
-                <p className="text-sm font-semibold text-[#C8A96A]">
+              <li key={step.title} className="rounded-[14px] border border-[#E3E8EF] bg-white p-6">
+                <p className="text-sm font-semibold text-[#8C6A2C]">
                   0{index + 1}
                 </p>
-                <p className="mt-4 font-semibold text-[#111B36]">{step.title}</p>
-                <p className="mt-3 break-keep text-sm leading-7 text-[#111B36]/65">
+                <p className="mt-4 font-semibold text-[#102B52]">{step.title}</p>
+                <p className="mt-3 break-keep text-sm leading-7 text-[#102B52]/65">
                   {step.description}
                 </p>
               </li>
@@ -213,7 +213,7 @@ export function PracticeDetailPage({
               <SectionTitle eyebrow="Cases" title="관련 수행 사례" />
               <Link
                 href={casesHref}
-                className="text-sm font-semibold text-[#111B36] hover:text-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]"
+                className="text-sm font-semibold text-[#102B52] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]"
               >
                 {area.title} 사례 더 보기 →
               </Link>
@@ -227,7 +227,7 @@ export function PracticeDetailPage({
         </section>
       ) : null}
 
-      <section className="bg-[#111B36]">
+      <section className="bg-[#102B52]">
         <Container className="py-14">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div>

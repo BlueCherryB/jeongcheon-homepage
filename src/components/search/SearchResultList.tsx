@@ -8,18 +8,18 @@ type SearchResultListProps = {
 
 export function SearchResultList({ results }: SearchResultListProps) {
   return (
-    <div className="border-t border-[#D8D1C5]">
+    <div className="border-t border-[#D3D9E2]">
       {results.map((result) => (
-        <article key={`${result.contentType}-${result.id}`} className="border-b border-[#E8E2D7]">
+        <article key={`${result.contentType}-${result.id}`} className="border-b border-[#E3E8EF]">
           <Link
             href={result.href}
             className="group block py-7 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] sm:py-9"
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
-              <span className="text-[#9F7F37]">[{result.contentTypeLabel}]</span>
-              <span className="text-[#111B36]/65">{result.categoryLabel}</span>
+              <span className="text-[#8C6A2C]">[{result.contentTypeLabel}]</span>
+              <span className="text-[#102B52]/65">{result.categoryLabel}</span>
             </div>
-            <h2 className="mt-3 text-xl font-semibold leading-snug text-[#111B36] transition-colors group-hover:text-[#9F7F37] sm:text-2xl">
+            <h2 className="mt-3 text-xl font-semibold leading-snug text-[#102B52] transition-colors group-hover:text-[#8C6A2C] sm:text-2xl">
               {result.title}
             </h2>
             {result.excerpt ? (
@@ -27,7 +27,7 @@ export function SearchResultList({ results }: SearchResultListProps) {
                 {result.excerpt}
               </p>
             ) : null}
-            <span className="mt-4 inline-flex items-center text-sm font-semibold text-[#111B36] transition-colors group-hover:text-[#C8980A]">
+            <span className="mt-4 inline-flex items-center text-sm font-semibold text-[#102B52] transition-colors group-hover:text-[#6F5422]">
               자세히 보기
               <span aria-hidden="true" className="ml-2 text-xl leading-none">
                 →

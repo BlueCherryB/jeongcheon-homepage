@@ -40,10 +40,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     : undefined;
 
   return (
-    <main className="min-h-[65vh] bg-[#FAF8F4] text-[#111B36]">
+    <main className="min-h-[65vh] bg-[#FAFBFC] text-[#102B52]">
       <Container className="py-16 sm:py-20 lg:py-24">
         <header className="max-w-3xl">
-          <p className="text-sm font-semibold tracking-[0.16em] text-[#9F7F37]">
+          <p className="text-sm font-semibold tracking-[0.16em] text-[#8C6A2C]">
             SEARCH
           </p>
           <h1 className="font-chosun mt-5 text-4xl font-normal leading-tight sm:text-5xl">
@@ -60,7 +60,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
         {searchResponse ? (
           <section aria-label="검색 결과" className="mt-10 sm:mt-12">
-            <p className="text-sm font-semibold text-[#111B36]/70">
+            <p className="text-sm font-semibold text-[#102B52]/70">
               총 {searchResponse.totalCount}건
             </p>
             {searchResponse.results.length > 0 ? (
@@ -82,8 +82,8 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                           className={[
                             "inline-flex h-10 min-w-10 items-center justify-center border px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]",
                             page === searchResponse.currentPage
-                              ? "border-[#0F172A] bg-[#0F172A] text-white"
-                              : "border-[#D8D1C5] bg-white text-[#111B36] hover:border-[#C8A96A]",
+                              ? "border-[#102B52] bg-[#102B52] text-white"
+                              : "border-[#D3D9E2] bg-white text-[#102B52] hover:border-[#C8A96A]",
                           ].join(" ")}
                         >
                           {page}
@@ -94,13 +94,13 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 ) : null}
               </>
             ) : (
-              <p className="mt-4 border-y border-[#E8E2D7] py-16 text-center text-[#111B36]/65">
+              <p className="mt-4 border-y border-[#E3E8EF] py-16 text-center text-[#102B52]/65">
                 &apos;{query}&apos;에 대한 검색 결과가 없습니다.
               </p>
             )}
           </section>
         ) : (
-          <p className="mt-12 border-y border-[#E8E2D7] py-16 text-center text-[#111B36]/65">
+          <p className="mt-12 border-y border-[#E3E8EF] py-16 text-center text-[#102B52]/65">
             검색어를 입력해 주세요.
           </p>
         )}
