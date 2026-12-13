@@ -36,10 +36,10 @@ export function HeroSection() {
           className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#0C1C36] to-transparent lg:hidden"
         />
       </div>
-      {/* From lg: solid navy for the left 48%, a fade to 68%, then a 10% tint. */}
+      {/* From lg: solid navy for the left 44%, a fade to 60%, then a 10% tint. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 hidden lg:block lg:bg-[linear-gradient(90deg,#0C1C36_0%,#0C1C36_48%,rgba(12,28,54,0.72)_54%,rgba(12,28,54,0.36)_61%,rgba(12,28,54,0.1)_68%,rgba(12,28,54,0.1)_100%)]"
+        className="absolute inset-0 -z-10 hidden lg:block lg:bg-[linear-gradient(90deg,#0C1C36_0%,#0C1C36_44%,rgba(12,28,54,0.72)_49%,rgba(12,28,54,0.36)_55%,rgba(12,28,54,0.1)_60%,rgba(12,28,54,0.1)_100%)]"
       />
 
       <Container size="wide" className="flex min-h-[640px] items-start pb-64 pt-14 sm:min-h-[760px] sm:pb-[22rem] sm:pt-20 lg:min-h-[max(640px,calc(100svh-5.5rem))] lg:items-center lg:py-20">
