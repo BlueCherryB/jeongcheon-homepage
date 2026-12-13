@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { homepageContent } from "@/data/homepage";
 
 export function AttorneySection() {
@@ -26,15 +27,7 @@ export function AttorneySection() {
           </div>
 
           <div>
-            <div className="flex w-full flex-col items-center sm:inline-flex sm:w-auto sm:items-start">
-              <p className="text-xl font-semibold tracking-wide text-[#C8980A] sm:text-2xl sm:text-[#C8A96A]">
-                {attorney.eyebrow}
-              </p>
-              <span
-                aria-hidden="true"
-                className="mt-0.5 h-px w-30 bg-[#C8980A] sm:w-30 sm:bg-[#C8A96A]"
-              />
-            </div>
+            <Eyebrow align="centerOnMobile">{attorney.eyebrow}</Eyebrow>
 
             <h2 className="font-chosun mt-4 text-center text-[36px] font-normal leading-tight tracking-[-0.02em] text-[#0F172A] sm:mt-6 sm:text-left sm:text-[54px]">
               {attorney.name}

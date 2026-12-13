@@ -5,6 +5,7 @@ import {
   type CaseStudyCardItem,
 } from "@/components/home/CaseStudyCard";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { homepageContent } from "@/data/homepage";
 import { buildCasesHref, type CaseFilterValue } from "@/lib/cases";
 
@@ -26,15 +27,7 @@ export function CasesSection({ caseStudies }: CasesSectionProps) {
     <section id={cases.id} className="bg-[#FAF8F4]">
       <Container className="py-24 lg:py-32">
         <div className="text-center">
-          <div className="inline-flex flex-col items-center">
-            <p className="text-xl font-semibold tracking-wide text-[#C8A96A] sm:text-2xl">
-              {cases.eyebrow}
-            </p>
-            <span
-              aria-hidden="true"
-              className="mt-2.5 h-px w-28 bg-[#C8A96A]"
-            />
-          </div>
+          <Eyebrow align="center">{cases.eyebrow}</Eyebrow>
 
           <h2 className="font-chosun mx-auto mt-9 max-w-4xl text-[28px] font-normal leading-[1.45] tracking-[-0.02em] text-[#111B36] sm:text-[34px] lg:text-[38px]">
             <span className="block sm:inline">정천의 수행 사례를</span>

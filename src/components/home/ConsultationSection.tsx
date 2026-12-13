@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { officeContact } from "@/data/contact";
 
 type ConsultationIcon = "phone" | "location";
@@ -83,15 +84,7 @@ export function ConsultationSection() {
     <section id="consultation" className="scroll-mt-8 bg-[#FAF8F4]">
       <Container className="py-24 lg:py-28">
         <div className="text-center">
-          <div className="inline-flex flex-col items-center">
-            <p className="text-xl font-semibold tracking-wide text-[#C8A96A] sm:text-2xl">
-              상담 안내
-            </p>
-            <span
-              aria-hidden="true"
-              className="mt-2.5 h-px w-28 bg-[#C8A96A]"
-            />
-          </div>
+          <Eyebrow align="center">상담 안내</Eyebrow>
           <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-7 text-[#111B36]/70">
             의뢰인의 상황에 맞는 최적의 해결책을 제시해드립니다.
           </p>
