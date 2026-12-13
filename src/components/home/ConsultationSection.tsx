@@ -81,7 +81,7 @@ function ConsultationInfoItem({
 
 export function ConsultationSection() {
   return (
-    <section id="consultation" className="scroll-mt-8 bg-[#FAF8F4]">
+    <section id="consultation" className="scroll-mt-8 bg-[#FBFBFA]">
       <Container className="py-24 lg:py-28">
         <div className="text-center">
           <Eyebrow align="center">상담 안내</Eyebrow>

@@ -9,7 +9,7 @@ export function PracticeSection() {
   const { practice } = homepageContent;
 
   return (
-    <section id={practice.id} className="bg-[#FAF8F4]">
+    <section id={practice.id} className="bg-[#FBFBFA]">
       <Container className="py-24 lg:py-32">
         <div className="text-center">
           <Eyebrow align="center">{practice.eyebrow}</Eyebrow>

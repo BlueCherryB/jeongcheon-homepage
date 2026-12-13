@@ -24,7 +24,7 @@ export function CasesSection({ caseStudies }: CasesSectionProps) {
   ];
 
   return (
-    <section id={cases.id} className="bg-[#FAF8F4]">
+    <section id={cases.id} className="bg-[#FBFBFA]">
       <Container className="py-24 lg:py-32">
         <div className="text-center">
           <Eyebrow align="center">{cases.eyebrow}</Eyebrow>

@@ -11,7 +11,7 @@ export function AttorneySection() {
     "법적 분쟁은 초기 대응이\n결과를 크게 좌우합니다.\n사실관계를 면밀히 분석하고,\n의뢰인이 이해할 수 있는 언어로\n절차와 대응 방향을 설명드립니다.";
 
   return (
-    <section id={attorney.id} className="bg-[#FAFAF8]">
+    <section id={attorney.id} className="bg-[#FBFBFA]">
       <Container className="py-16 sm:py-28 lg:py-32">
         <div className="grid gap-8 sm:gap-12 lg:grid-cols-[0.47fr_0.53fr] lg:items-start lg:gap-20">
           <div className="relative hidden max-w-xl sm:block lg:mt-14 lg:max-w-[34rem]">
