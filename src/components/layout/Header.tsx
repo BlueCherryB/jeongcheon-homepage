@@ -135,7 +135,7 @@ export function Header() {
         </div>
       ) : null}
 
-      <div className="mx-auto hidden w-full max-w-6xl flex-col gap-6 px-6 py-5 md:flex lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto hidden w-full max-w-6xl flex-col gap-6 px-6 py-5 md:flex lg:max-w-[1568px] lg:px-16 lg:flex-row lg:items-center lg:justify-between">
         <Link
           href="/"
           aria-label="법률사무소 정천 홈으로 이동"

@@ -52,12 +52,14 @@ type CasesContent = {
 export const homepageContent = {
   hero: {
     eyebrow: "대한변협 형사·민사 전문",
-    title: "의뢰인의 상황을\n정확하게 이해합니다.",
+    title: "정확한 판단,",
+    titleAccent: "치밀한 대응.",
     description:
-      "차분한 상담과 전략적인 대응으로\n가장 적합한 해결 방향을 제시합니다.",
+      "의뢰인의 상황을 차분히 듣고,\n풍부한 경험과 전략으로 최선의 해결책을 제시합니다.",
+    // Decorative background only; it does not depict the office building.
     image: {
-      src: "/hero-law-office.png",
-      alt: "정천 법률사무소를 상징하는 현대적인 법률 업무 공간 이미지",
+      src: "/images/hero-office-district-2.webp",
+      alt: "",
     },
   },
   attorney: {
@@ -148,6 +150,7 @@ export const homepageContent = {
   hero: {
     eyebrow: string;
     title: string;
+    titleAccent: string;
     description: string;
     image: {
       src: string;

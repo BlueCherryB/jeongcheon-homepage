@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { homepageContent } from "@/data/homepage";
 
 export function AttorneySection() {
@@ -10,7 +11,7 @@ export function AttorneySection() {
     "법적 분쟁은 초기 대응이\n결과를 크게 좌우합니다.\n사실관계를 면밀히 분석하고,\n의뢰인이 이해할 수 있는 언어로\n절차와 대응 방향을 설명드립니다.";
 
   return (
-    <section id={attorney.id} className="bg-[#FAFAF8]">
+    <section id={attorney.id} className="bg-[#FBFBFA]">
       <Container className="py-16 sm:py-28 lg:py-32">
         <div className="grid gap-8 sm:gap-12 lg:grid-cols-[0.47fr_0.53fr] lg:items-start lg:gap-20">
           <div className="relative hidden max-w-xl sm:block lg:mt-14 lg:max-w-[34rem]">
@@ -26,15 +27,7 @@ export function AttorneySection() {
           </div>
 
           <div>
-            <div className="flex w-full flex-col items-center sm:inline-flex sm:w-auto sm:items-start">
-              <p className="text-xl font-semibold tracking-wide text-[#C8980A] sm:text-2xl sm:text-[#C8A96A]">
-                {attorney.eyebrow}
-              </p>
-              <span
-                aria-hidden="true"
-                className="mt-0.5 h-px w-30 bg-[#C8980A] sm:w-30 sm:bg-[#C8A96A]"
-              />
-            </div>
+            <Eyebrow align="centerOnMobile">{attorney.eyebrow}</Eyebrow>
 
             <h2 className="font-chosun mt-4 text-center text-[36px] font-normal leading-tight tracking-[-0.02em] text-[#0F172A] sm:mt-6 sm:text-left sm:text-[54px]">
               {attorney.name}

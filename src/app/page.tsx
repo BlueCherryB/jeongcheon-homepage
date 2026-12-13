@@ -2,7 +2,6 @@ import { AttorneySection } from "@/components/home/AttorneySection";
 import { CasesSection } from "@/components/home/CasesSection";
 import { ConsultationSection } from "@/components/home/ConsultationSection";
 import { HeroSection } from "@/components/home/HeroSection";
-import { MobileOfficeBanner } from "@/components/home/MobileOfficeBanner";
 import { PracticeSection } from "@/components/home/PracticeSection";
 import { getDailyFeaturedCaseStudies } from "@/lib/content/featuredCaseStudies";
 
@@ -13,7 +12,6 @@ export default async function Home() {
 
   return (
     <main className="flex flex-1 flex-col bg-white text-zinc-950">
-      <MobileOfficeBanner />
       <HeroSection />
       <AttorneySection />
       <PracticeSection />

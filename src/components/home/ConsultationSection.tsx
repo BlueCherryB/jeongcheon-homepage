@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { officeContact } from "@/data/contact";
 
 type ConsultationIcon = "phone" | "location";
@@ -80,20 +81,20 @@ function ConsultationInfoItem({
 
 export function ConsultationSection() {
   return (
-    <section id="consultation" className="scroll-mt-8 bg-[#FAF8F4]">
+    <section id="consultation" className="scroll-mt-8 bg-[#FBFBFA]">
       <Container className="py-24 lg:py-28">
         <div className="text-center">
-          <div className="inline-flex flex-col items-center">
-            <p className="text-xl font-semibold tracking-wide text-[#C8A96A] sm:text-2xl">
-              상담 안내
-            </p>
-            <span
-              aria-hidden="true"
-              className="mt-2.5 h-px w-28 bg-[#C8A96A]"
-            />
-          </div>
-          <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-7 text-[#111B36]/70">
-            의뢰인의 상황에 맞는 최적의 해결책을 제시해드립니다.
+          <Eyebrow align="center">상담 안내</Eyebrow>
+          <h2 className="font-chosun mx-auto mt-9 max-w-4xl text-[28px] font-normal leading-[1.45] tracking-[-0.02em] text-[#111B36] sm:text-[34px] lg:text-[38px]">
+            <span className="block sm:inline">변호사가 직접 듣고,</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              {" "}
+            </span>
+            <span className="block sm:inline">직접 답합니다.</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-7 text-[#111B36]/80 sm:text-[17px] lg:text-lg">
+            전화로 사건 내용을 간단히 말씀해 주시면
+            <br className="sm:hidden" /> 상담 일정을 안내해 드립니다.
           </p>
         </div>
 

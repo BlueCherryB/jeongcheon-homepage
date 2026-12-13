@@ -1,5 +1,6 @@
 import { PracticeAreaCard } from "@/components/practice/PracticeAreaCard";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { homepageContent } from "@/data/homepage";
 import { practiceAreas } from "@/data/practice";
@@ -8,18 +9,10 @@ export function PracticeSection() {
   const { practice } = homepageContent;
 
   return (
-    <section id={practice.id} className="bg-[#FAF8F4]">
+    <section id={practice.id} className="bg-[#FBFBFA]">
       <Container className="py-24 lg:py-32">
         <div className="text-center">
-          <div className="inline-flex flex-col items-center">
-            <p className="text-xl font-semibold tracking-wide text-[#C8A96A] sm:text-2xl">
-              {practice.eyebrow}
-            </p>
-            <span
-              aria-hidden="true"
-              className="mt-2.5 h-px w-28 bg-[#C8A96A]"
-            />
-          </div>
+          <Eyebrow align="center">{practice.eyebrow}</Eyebrow>
 
           <SectionHeading
             title={practice.message}

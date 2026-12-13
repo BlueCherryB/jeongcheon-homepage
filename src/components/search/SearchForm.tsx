@@ -38,10 +38,10 @@ export function SearchForm({
       role="search"
       onSubmit={handleSubmit}
       className={[
-        "flex w-full items-stretch border border-[#D8D1C5] bg-white focus-within:border-[#0F172A] focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#C8A96A]",
+        "flex w-full items-stretch border bg-white focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#C8A96A]",
         isHero
-          ? "w-full"
-          : "max-w-3xl",
+          ? "w-full border-transparent shadow-[0_12px_32px_rgba(2,6,23,0.35)]"
+          : "max-w-3xl border-[#D8D1C5] focus-within:border-[#0F172A]",
       ].join(" ")}
     >
       <label htmlFor={`site-search-${variant}`} className="sr-only">
@@ -53,18 +53,24 @@ export function SearchForm({
         type="search"
         defaultValue={defaultValue}
         maxLength={80}
-        placeholder="사건명, 혐의명 또는 궁금한 내용을 검색해보세요."
+        placeholder={
+          isHero
+            ? "궁금한 내용을 검색해 보세요."
+            : "사건명, 혐의명 또는 궁금한 내용을 검색해보세요."
+        }
         className={[
           "min-w-0 flex-1 bg-transparent px-4 text-[#111B36] outline-none placeholder:text-zinc-400 sm:px-5",
-          isHero ? "h-14 text-[15px] sm:h-16 sm:text-base" : "h-13 text-sm sm:text-base",
+          isHero ? "h-11 text-[15px] sm:h-13 sm:text-base" : "h-13 text-sm sm:text-base",
         ].join(" ")}
       />
       <button
         type="submit"
         aria-label="검색"
         className={[
-          "shrink-0 bg-[#0F172A] px-5 font-semibold text-white transition-colors hover:bg-[#17213A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]",
-          isHero ? "min-w-20 sm:w-28" : "min-w-16",
+          "shrink-0 px-5 font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+          isHero
+            ? "min-w-20 bg-[#C8A96A] text-[#0F172A] hover:bg-[#D6BA80] focus-visible:outline-white sm:w-28"
+            : "min-w-16 bg-[#0F172A] text-white hover:bg-[#17213A] focus-visible:outline-[#0F172A]",
         ].join(" ")}
       >
         검색
