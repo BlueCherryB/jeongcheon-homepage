@@ -1,3 +1,7 @@
+// Use pt::text(articleBody) without an inline filter: score() rejects a
+// filtered array ("score() function received unexpected expression"), which
+// made every search fail. pt::text already ignores non-block items such as
+// articleSpacer.
 const searchableContentFilter = `
   _type in ["caseStudy", "legalArticle"] &&
   defined(slug.current) &&
@@ -12,7 +16,7 @@ const searchableContentFilter = `
         tags[] match $searchPattern ||
         result match $searchPattern ||
         resultDetail match $searchPattern ||
-        pt::text(articleBody[_type == "block"]) match $searchPattern ||
+        pt::text(articleBody) match $searchPattern ||
         pt::text(overview) match $searchPattern ||
         pt::text(legalIssues) match $searchPattern ||
         pt::text(response) match $searchPattern ||
@@ -36,7 +40,7 @@ const searchableContentScore = `
   boost(tags[] match $searchPattern, 7),
   boost(result match $searchPattern, 5),
   boost(resultDetail match $searchPattern, 4),
-  boost(pt::text(articleBody[_type == "block"]) match $searchPattern, 3),
+  boost(pt::text(articleBody) match $searchPattern, 3),
   boost(excerpt match $searchPattern, 4),
   boost(pt::text(overview) match $searchPattern, 3),
   boost(pt::text(legalIssues) match $searchPattern, 3),
