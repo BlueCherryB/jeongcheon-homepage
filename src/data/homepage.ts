@@ -52,10 +52,13 @@ type CasesContent = {
 export const homepageContent = {
   hero: {
     eyebrow: "대한변협 형사·민사 전문",
-    title: "정확한 판단,",
-    titleAccent: "치밀한 대응.",
-    description:
-      "의뢰인의 상황을 차분히 듣고,\n풍부한 경험과 전략으로 최선의 해결책을 제시합니다.",
+    title: "깊이 있는 검토,",
+    titleAccent: "균형 잡힌 판단.",
+    // Each inner array is one line from sm up; below sm every chunk starts a new line.
+    descriptionLines: [
+      ["의뢰인의 상황에 대한 깊은 이해와"],
+      ["풍부한 사건 경험을 토대로", "최선의 해결 방향을 모색합니다."],
+    ],
     // Decorative background only; it does not depict the office building.
     image: {
       src: "/images/hero-office-evening.webp",
@@ -151,7 +154,7 @@ export const homepageContent = {
     eyebrow: string;
     title: string;
     titleAccent: string;
-    description: string;
+    descriptionLines: string[][];
     image: {
       src: string;
       alt: string;
