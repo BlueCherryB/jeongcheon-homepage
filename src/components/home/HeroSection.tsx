@@ -58,7 +58,7 @@ export function HeroSection() {
             {hero.description}
           </p>
 
-          <div className="mt-9 w-full max-w-xl sm:mt-10 lg:w-[40vw] lg:min-w-[440px] lg:max-w-[640px]">
+          <div className="mt-9 w-full max-w-xl sm:mt-10 lg:w-[calc(38vw_-_max(64px,_(100vw_-_1440px)_/_2))] lg:min-w-[340px] lg:max-w-none">
             <SearchForm variant="hero" />
           </div>
         </div>
