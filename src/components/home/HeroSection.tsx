@@ -19,7 +19,7 @@ export function HeroSection() {
         fill
         preload
         sizes="100vw"
-        className="-z-20 object-cover object-[67%_center] lg:object-[center_60%]"
+        className="-z-20 object-cover object-[67%_center] lg:object-[center_85%]"
       />
       {/*
         Below lg the copy spans most of the width, so the whole image is dimmed.
@@ -30,7 +30,7 @@ export function HeroSection() {
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,23,42,0.84)_0%,rgba(15,23,42,0.9)_50%,rgba(15,23,42,0.62)_100%)] lg:bg-[linear-gradient(90deg,rgba(15,23,42,0.96)_0%,rgba(15,23,42,0.96)_40%,rgba(15,23,42,0.58)_55%,rgba(15,23,42,0.12)_78%,rgba(15,23,42,0.1)_100%)]"
       />
 
-      <Container className="flex min-h-[520px] items-center py-16 sm:min-h-[580px] sm:py-20 lg:min-h-[640px]">
+      <Container className="flex min-h-[520px] items-center py-16 sm:min-h-[580px] sm:py-20 lg:min-h-[max(640px,calc(100svh-5.5rem))]">
         <div className="w-full">
           <Eyebrow>{hero.eyebrow}</Eyebrow>
 
