@@ -14,18 +14,19 @@ export function HeroSection() {
       className="relative isolate overflow-hidden bg-[#0C1C36]"
     >
       {/*
-        Below lg the photo is a band under the copy; from lg it fills the hero
+        Below sm the photo band is pushed 32px past the bottom edge so less road
+        shows; from sm the crop leans to the upper part. From lg it fills the hero
         and starts 10vw in, so the office building sits right of centre.
         A light navy tint keeps the bright photo in tone with the navy panel.
       */}
-      <div className="absolute inset-x-0 bottom-0 -z-20 h-64 sm:h-80 lg:inset-y-0 lg:left-[10vw] lg:h-auto">
+      <div className="absolute inset-x-0 -bottom-8 -z-20 h-[288px] sm:bottom-0 sm:h-80 lg:inset-y-0 lg:left-[10vw] lg:h-auto">
         <Image
           src={hero.image.src}
           alt={hero.image.alt}
           fill
           preload
           sizes="100vw"
-          className="object-cover object-[55%_60%] lg:object-[0%_85%]"
+          className="object-cover object-[55%_top] sm:object-[55%_40%] lg:object-[0%_85%]"
         />
         <div
           aria-hidden="true"
