@@ -16,12 +16,12 @@ export const metadata: Metadata = {
 
 export default function PracticePage() {
   return (
-    <main className="bg-[#FAF8F4] text-[#111B36]">
+    <main className="bg-[#FAFBFC] text-[#0C1C36]">
       <section>
         <Container className="py-20 lg:py-24">
           <div className="text-center">
             <div className="inline-flex flex-col items-center">
-              <p className="text-xl font-semibold tracking-wide text-[#C8A96A] sm:text-2xl">
+              <p className="text-xl font-semibold tracking-wide text-[#8C6A2C] sm:text-2xl">
                 업무 분야
               </p>
               <span aria-hidden="true" className="mt-2.5 h-px w-28 bg-[#C8A96A]" />
@@ -31,8 +31,8 @@ export default function PracticePage() {
               level={1}
               title="의뢰인의 상황에 맞는 법률 대응을 준비합니다."
               description="형사, 민사, 이혼·가사 사건의 기본 구조와 상담 흐름을 확인하실 수 있습니다."
-              titleClassName="font-chosun mx-auto mt-10 max-w-4xl text-[34px] font-normal leading-[1.35] tracking-[-0.02em] text-[#111B36] sm:text-[44px] lg:text-[52px]"
-              descriptionClassName="mx-auto mt-6 max-w-2xl break-keep text-base leading-8 text-[#111B36]/72 sm:text-lg"
+              titleClassName="font-chosun mx-auto mt-10 max-w-4xl text-[34px] font-normal leading-[1.35] tracking-[-0.02em] text-[#0C1C36] sm:text-[44px] lg:text-[52px]"
+              descriptionClassName="mx-auto mt-6 max-w-2xl break-keep text-base leading-8 text-[#0C1C36]/72 sm:text-lg"
             />
           </div>
 

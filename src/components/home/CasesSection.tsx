@@ -24,12 +24,12 @@ export function CasesSection({ caseStudies }: CasesSectionProps) {
   ];
 
   return (
-    <section id={cases.id} className="bg-[#FBFBFA]">
+    <section id={cases.id} className="bg-[#FAFBFC]">
       <Container className="py-24 lg:py-32">
         <div className="text-center">
           <Eyebrow align="center">{cases.eyebrow}</Eyebrow>
 
-          <h2 className="font-chosun mx-auto mt-9 max-w-4xl text-[28px] font-normal leading-[1.45] tracking-[-0.02em] text-[#111B36] sm:text-[34px] lg:text-[38px]">
+          <h2 className="font-chosun mx-auto mt-9 max-w-4xl text-[28px] font-normal leading-[1.45] tracking-[-0.02em] text-[#0C1C36] sm:text-[34px] lg:text-[38px]">
             <span className="block sm:inline">정천의 수행 사례를</span>
             <span aria-hidden="true" className="hidden sm:inline">
               {" "}
@@ -57,8 +57,8 @@ export function CasesSection({ caseStudies }: CasesSectionProps) {
                   className={[
                     "inline-flex min-w-24 items-center justify-center rounded-full border px-7 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]",
                     isSelected
-                      ? "border-[#111B36] bg-[#111B36] text-white"
-                      : "border-[#D8D1C5] bg-white/70 text-[#111B36] hover:border-[#C8A96A] hover:text-[#9F7F37]",
+                      ? "border-[#0C1C36] bg-[#0C1C36] text-white"
+                      : "border-[#D3D9E2] bg-white/70 text-[#0C1C36] hover:border-[#C8A96A] hover:text-[#8C6A2C]",
                   ].join(" ")}
                 >
                   {filter}
@@ -69,10 +69,10 @@ export function CasesSection({ caseStudies }: CasesSectionProps) {
 
           <Link
             href={cases.viewAllHref}
-            className="inline-flex items-center justify-center border border-[#C8A96A] bg-transparent px-8 py-3 text-sm font-semibold text-[#111B36] transition-colors hover:text-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A] md:min-w-44"
+            className="inline-flex items-center justify-center border border-[#C8A96A] bg-transparent px-8 py-3 text-sm font-semibold text-[#0C1C36] transition-colors hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A] md:min-w-44"
           >
             <span>{cases.viewAllLabel}</span>
-            <span aria-hidden="true" className="ml-5 text-[#C8A96A]">
+            <span aria-hidden="true" className="ml-5 text-[#8C6A2C]">
               →
             </span>
           </Link>

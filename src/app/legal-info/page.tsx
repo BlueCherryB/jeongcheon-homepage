@@ -36,7 +36,7 @@ export default async function LegalInfoPage({searchParams}: LegalInfoPageProps) 
   const articles = filterLegalArticles(await getLegalArticles(), activeCategory);
 
   return (
-    <main className="bg-[#FAF8F4] text-[#111B36]">
+    <main className="bg-[#FAFBFC] text-[#0C1C36]">
       <JsonLdScript
         id="legal-info-breadcrumb-structured-data"
         data={buildBreadcrumbStructuredData("/legal-info", [
@@ -46,7 +46,7 @@ export default async function LegalInfoPage({searchParams}: LegalInfoPageProps) 
       />
       <Container className="py-16 sm:py-20 lg:py-24">
         <header className="max-w-3xl">
-          <p className="text-sm font-semibold tracking-[0.16em] text-[#9F7F37]">
+          <p className="text-sm font-semibold tracking-[0.16em] text-[#8C6A2C]">
             LEGAL JOURNAL
           </p>
           <h1 className="font-chosun mt-5 text-4xl font-normal leading-tight sm:text-5xl">

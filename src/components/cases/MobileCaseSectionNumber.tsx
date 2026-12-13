@@ -7,8 +7,8 @@ export function MobileCaseSectionNumber({ number, showOnDesktop = false }: Mobil
   return (
     <>
       <span aria-hidden="true" className={showOnDesktop
-        ? "shrink-0 text-[20px] font-medium leading-[1.35] text-[#C8A96A] lg:text-[22px]"
-        : "shrink-0 text-base font-semibold text-[#C8A96A] lg:hidden"}>
+        ? "shrink-0 text-[20px] font-medium leading-[1.35] text-[#8C6A2C] lg:text-[22px]"
+        : "shrink-0 text-base font-semibold text-[#8C6A2C] lg:hidden"}>
         {String(number).padStart(2, "0")}
       </span>
       <span aria-hidden="true" className={showOnDesktop

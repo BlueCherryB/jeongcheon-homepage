@@ -36,7 +36,7 @@ export function CaseStudyCard({
       href={`/cases/${caseStudy.slug}`}
       aria-label={`${caseStudy.title} 사례 자세히 보기`}
       className={[
-        "group block rounded-lg border border-[#E8E2D7] bg-white px-6 shadow-[0_16px_40px_rgba(17,27,54,0.06)] transition duration-300 ease-out hover:-translate-y-1 hover:border-[#C8A96A] hover:shadow-[0_24px_64px_rgba(17,27,54,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] sm:px-8 lg:px-10",
+        "group block rounded-lg border border-[#E3E8EF] bg-white px-6 shadow-[0_16px_40px_rgba(12,28,54,0.06)] transition duration-300 ease-out hover:-translate-y-1 hover:border-[#C8A96A] hover:shadow-[0_24px_64px_rgba(12,28,54,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] sm:px-8 lg:px-10",
         isBoard ? "py-6" : "py-7",
       ].join(" ")}
     >
@@ -52,9 +52,9 @@ export function CaseStudyCard({
               : "lg:grid-cols-[120px_minmax(0,1fr)_174px]",
         ].join(" ")}
       >
-        <div className="flex items-center lg:min-h-20 lg:border-r lg:border-[#E8E2D7]">
+        <div className="flex items-center lg:min-h-20 lg:border-r lg:border-[#E3E8EF]">
           <div>
-            <p className="text-base font-bold text-[#111B36]">
+            <p className="text-base font-bold text-[#0C1C36]">
               {caseStudy.categoryLabel}
             </p>
             <span
@@ -65,7 +65,7 @@ export function CaseStudyCard({
         </div>
 
         <div className="min-w-0 lg:pr-4">
-          <h3 className="line-clamp-2 text-xl font-semibold leading-snug tracking-[-0.01em] text-[#111B36] transition-colors group-hover:text-[#9F7F37]">
+          <h3 className="line-clamp-2 text-xl font-semibold leading-snug tracking-[-0.01em] text-[#0C1C36] transition-colors group-hover:text-[#8C6A2C]">
             {caseStudy.title}
           </h3>
           <p className="mt-3 line-clamp-3 text-sm leading-7 text-zinc-600 sm:line-clamp-2 sm:text-base">
@@ -74,13 +74,13 @@ export function CaseStudyCard({
         </div>
 
         {showResult ? (
-          <div className="flex justify-start lg:justify-center lg:border-l lg:border-[#E8E2D7] lg:pl-8">
-            <div className="flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-full border border-[#C8A96A] text-center text-[#111B36]">
-              <p className="max-w-[88px] break-keep text-balance text-xl font-bold leading-snug text-[#C8A96A]">
+          <div className="flex justify-start lg:justify-center lg:border-l lg:border-[#E3E8EF] lg:pl-8">
+            <div className="flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-full border border-[#C8A96A] text-center text-[#0C1C36]">
+              <p className="max-w-[88px] break-keep text-balance text-xl font-bold leading-snug text-[#8C6A2C]">
                 {caseStudy.result}
               </p>
               {caseStudy.resultDetail ? (
-                <p className="mt-1 max-w-[88px] break-keep text-balance text-xs font-semibold leading-5 text-[#111B36]">
+                <p className="mt-1 max-w-[88px] break-keep text-balance text-xs font-semibold leading-5 text-[#0C1C36]">
                   {caseStudy.resultDetail}
                 </p>
               ) : null}
@@ -88,11 +88,11 @@ export function CaseStudyCard({
           </div>
         ) : null}
 
-        <div className="flex items-center justify-between gap-4 border-t border-[#E8E2D7] pt-5 text-sm font-medium text-[#111B36] lg:border-l lg:border-t-0 lg:py-4 lg:pl-8">
+        <div className="flex items-center justify-between gap-4 border-t border-[#E3E8EF] pt-5 text-sm font-medium text-[#0C1C36] lg:border-l lg:border-t-0 lg:py-4 lg:pl-8">
           <time dateTime={caseStudy.publishedAt}>
             {caseStudy.displayDate ?? caseStudy.publishedAt}
           </time>
-          <span className="inline-flex items-center justify-end whitespace-nowrap text-right text-sm font-semibold text-[#111B36] transition-colors group-hover:text-[#C8A96A]">
+          <span className="inline-flex items-center justify-end whitespace-nowrap text-right text-sm font-semibold text-[#0C1C36] transition-colors group-hover:text-[#8C6A2C]">
             사례 자세히 보기
             <span
               aria-hidden="true"

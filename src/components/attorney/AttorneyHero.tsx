@@ -10,24 +10,24 @@ type AttorneyHeroProps = {
 
 export function AttorneyHero({ attorney }: AttorneyHeroProps) {
   return (
-    <section className="bg-[#FAF8F4]">
+    <section className="bg-[#FAFBFC]">
       <Container className="pt-16 pb-0 lg:pt-15">
         <div className="grid gap-12 lg:grid-cols-[0.55fr_0.65fr] lg:items-start lg:gap-12">
           <div className="pb-8 sm:pb-14 lg:pb-16 lg:pl-12">
             <div className="inline-flex flex-col items-start">
-              <p className="text-xl font-semibold tracking-wide text-[#C8980A]">
+              <p className="text-xl font-semibold tracking-wide text-[#8C6A2C]">
                 변호사 소개
               </p>
               <span
                 aria-hidden="true"
-                className="mt-1.5 h-px w-26 bg-[#C8980A]"
+                className="mt-1.5 h-px w-26 bg-[#C8A96A]"
               />
             </div>
 
-            <p className="mt-15 text-[20px] font-semibold text-[#111B36]/75">
+            <p className="mt-15 text-[20px] font-semibold text-[#0C1C36]/75">
               {attorney.role}
             </p>
-            <h1 className="font-chosun mt-2 text-[44px] font-normal leading-tight tracking-[-0.02em] text-[#111B36] sm:text-[58px]">
+            <h1 className="font-chosun mt-2 text-[44px] font-normal leading-tight tracking-[-0.02em] text-[#0C1C36] sm:text-[58px]">
               {attorney.name}
             </h1>
 
@@ -45,11 +45,11 @@ export function AttorneyHero({ attorney }: AttorneyHeroProps) {
             </div>
 
             <div className="hidden sm:block">
-              <p className="font-chosun mt-5 whitespace-pre-line text-[30px] font-normal leading-[1.32] tracking-[-0.02em] text-[#111B36]">
+              <p className="font-chosun mt-5 whitespace-pre-line text-[30px] font-normal leading-[1.32] tracking-[-0.02em] text-[#0C1C36]">
                 {attorney.heroStatement}
               </p>
 
-              <p className="mt-6 max-w-2xl break-keep text-lg leading-8 text-[#111B36]/75">
+              <p className="mt-6 max-w-2xl break-keep text-lg leading-8 text-[#0C1C36]/75">
                 {attorney.heroDescription}
               </p>
             </div>

@@ -24,8 +24,8 @@ export function CaseCategoryFilter({
                 className={[
                   "inline-flex min-w-24 items-center justify-center rounded-full border px-7 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]",
                   isActive
-                    ? "border-[#111B36] bg-[#111B36] text-white"
-                    : "border-[#D8D1C5] bg-white/70 text-[#111B36] hover:border-[#C8A96A] hover:text-[#9F7F37]",
+                    ? "border-[#0C1C36] bg-[#0C1C36] text-white"
+                    : "border-[#D3D9E2] bg-white/70 text-[#0C1C36] hover:border-[#C8A96A] hover:text-[#8C6A2C]",
                 ].join(" ")}
               >
                 {filter.label}

@@ -11,7 +11,7 @@ export function AttorneySection() {
     "법적 분쟁은 초기 대응이\n결과를 크게 좌우합니다.\n사실관계를 면밀히 분석하고,\n의뢰인이 이해할 수 있는 언어로\n절차와 대응 방향을 설명드립니다.";
 
   return (
-    <section id={attorney.id} className="bg-[#FBFBFA]">
+    <section id={attorney.id} className="bg-[#FAFBFC]">
       <Container className="py-16 sm:py-28 lg:py-32">
         <div className="grid gap-8 sm:gap-12 lg:grid-cols-[0.47fr_0.53fr] lg:items-start lg:gap-20">
           <div className="relative hidden max-w-xl sm:block lg:mt-14 lg:max-w-[34rem]">
@@ -29,7 +29,7 @@ export function AttorneySection() {
           <div>
             <Eyebrow align="centerOnMobile">{attorney.eyebrow}</Eyebrow>
 
-            <h2 className="font-chosun mt-4 text-center text-[36px] font-normal leading-tight tracking-[-0.02em] text-[#0F172A] sm:mt-6 sm:text-left sm:text-[54px]">
+            <h2 className="font-chosun mt-4 text-center text-[36px] font-normal leading-tight tracking-[-0.02em] text-[#0C1C36] sm:mt-6 sm:text-left sm:text-[54px]">
               {attorney.name}
             </h2>
 
@@ -48,7 +48,7 @@ export function AttorneySection() {
             <blockquote className="relative mt-8 sm:mt-10">
               <span
                 aria-hidden="true"
-                className="absolute -left-1 -top-4 font-chosun text-4xl leading-none text-[#C8980A] sm:-top-6 sm:text-6xl sm:text-[#C8A96A]"
+                className="absolute -left-1 -top-4 font-chosun text-4xl leading-none text-[#8C6A2C] sm:-top-6 sm:text-6xl"
               >
                 “
               </span>
@@ -72,12 +72,12 @@ export function AttorneySection() {
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-base font-semibold text-[#C8980A] sm:text-[#C8A96A]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0C1C36] text-base font-semibold text-[#C8A96A]"
                   >
                     ✓
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-[#0F172A] sm:text-base">
+                    <h3 className="text-lg font-semibold text-[#0C1C36] sm:text-base">
                       {strength.title}
                     </h3>
                     <p className="mt-1 text-[15px] leading-6 text-zinc-600 sm:text-sm">
@@ -90,7 +90,7 @@ export function AttorneySection() {
 
             <Button href={attorney.cta.href} className="mt-5 h-14 px-6 text-[18px] max-sm:w-full sm:h-14 sm:px-7">
               <span>{attorney.cta.label}</span>
-              <span aria-hidden="true" className="ml-2 text-[#C8980A] sm:text-[#C8A96A]">
+              <span aria-hidden="true" className="ml-2 text-[#C8A96A]">
                 →
               </span>
             </Button>

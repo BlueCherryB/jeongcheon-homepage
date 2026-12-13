@@ -9,14 +9,14 @@ export function PracticeSection() {
   const { practice } = homepageContent;
 
   return (
-    <section id={practice.id} className="bg-[#FBFBFA]">
+    <section id={practice.id} className="bg-[#FAFBFC]">
       <Container className="py-24 lg:py-32">
         <div className="text-center">
           <Eyebrow align="center">{practice.eyebrow}</Eyebrow>
 
           <SectionHeading
             title={practice.message}
-            titleClassName="font-chosun mx-auto mt-12 max-w-4xl whitespace-pre-line text-[28px] font-normal leading-[1.55] tracking-[-0.02em] text-[#111B36] sm:text-[32px] lg:text-[34px]"
+            titleClassName="font-chosun mx-auto mt-12 max-w-4xl whitespace-pre-line text-[28px] font-normal leading-[1.55] tracking-[-0.02em] text-[#0C1C36] sm:text-[32px] lg:text-[34px]"
           />
         </div>
 
