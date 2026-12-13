@@ -19,7 +19,7 @@ export function HeroSection() {
         fill
         preload
         sizes="100vw"
-        className="-z-20 object-cover object-[72%_center] lg:object-[center_40%]"
+        className="-z-20 object-cover object-[67%_center] lg:object-[center_60%]"
       />
       {/*
         Below lg the copy spans most of the width, so the whole image is dimmed.

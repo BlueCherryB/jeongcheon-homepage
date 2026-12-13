@@ -58,7 +58,7 @@ export const homepageContent = {
       "의뢰인의 상황을 차분히 듣고,\n풍부한 경험과 전략으로 최선의 해결책을 제시합니다.",
     // Decorative background only; it does not depict the office building.
     image: {
-      src: "/images/hero-office-district.webp",
+      src: "/images/hero-office-district-2.webp",
       alt: "",
     },
   },
