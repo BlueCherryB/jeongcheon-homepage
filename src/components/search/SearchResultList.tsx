@@ -17,9 +17,9 @@ export function SearchResultList({ results }: SearchResultListProps) {
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">
               <span className="text-[#8C6A2C]">[{result.contentTypeLabel}]</span>
-              <span className="text-[#102B52]/65">{result.categoryLabel}</span>
+              <span className="text-[#0C1C36]/65">{result.categoryLabel}</span>
             </div>
-            <h2 className="mt-3 text-xl font-semibold leading-snug text-[#102B52] transition-colors group-hover:text-[#8C6A2C] sm:text-2xl">
+            <h2 className="mt-3 text-xl font-semibold leading-snug text-[#0C1C36] transition-colors group-hover:text-[#8C6A2C] sm:text-2xl">
               {result.title}
             </h2>
             {result.excerpt ? (
@@ -27,7 +27,7 @@ export function SearchResultList({ results }: SearchResultListProps) {
                 {result.excerpt}
               </p>
             ) : null}
-            <span className="mt-4 inline-flex items-center text-sm font-semibold text-[#102B52] transition-colors group-hover:text-[#6F5422]">
+            <span className="mt-4 inline-flex items-center text-sm font-semibold text-[#0C1C36] transition-colors group-hover:text-[#6F5422]">
               자세히 보기
               <span aria-hidden="true" className="ml-2 text-xl leading-none">
                 →

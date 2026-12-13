@@ -17,26 +17,26 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <main className="bg-[#FAFBFC] text-[#102B52]">
+    <main className="bg-[#FAFBFC] text-[#0C1C36]">
       <Container className="py-20 sm:py-24 lg:py-28">
         <article className="mx-auto max-w-3xl">
           <header>
             <p className="text-sm font-semibold tracking-[0.14em] text-[#8C6A2C]">
               LEGAL NOTICE
             </p>
-            <h1 className="font-chosun mt-5 text-[38px] font-normal leading-tight text-[#102B52] sm:text-5xl">
+            <h1 className="font-chosun mt-5 text-[38px] font-normal leading-tight text-[#0C1C36] sm:text-5xl">
               면책공고
             </h1>
-            <p className="mt-6 text-base leading-8 text-[#102B52]/72 sm:text-lg">
+            <p className="mt-6 text-base leading-8 text-[#0C1C36]/72 sm:text-lg">
               본 웹사이트의 법률정보 이용에 관한 안내입니다.
             </p>
           </header>
 
           <section className="mt-16 border-t border-[#D3D9E2] pt-9 sm:mt-20 sm:pt-11">
-            <h2 className="font-chosun text-2xl font-normal text-[#102B52] sm:text-[28px]">
+            <h2 className="font-chosun text-2xl font-normal text-[#0C1C36] sm:text-[28px]">
               면책문구
             </h2>
-            <div className="mt-8 space-y-7 break-keep text-[15px] leading-8 text-[#102B52]/80 sm:text-base sm:leading-9">
+            <div className="mt-8 space-y-7 break-keep text-[15px] leading-8 text-[#0C1C36]/80 sm:text-base sm:leading-9">
               <p>
                 ※ 본 웹사이트에 게시된 글과 자료는 일반적인 법률정보를 제공하기
                 위한 목적으로 작성된 것으로, 구체적인 사건에 대한 법률자문이나

@@ -33,12 +33,12 @@ export function PracticeAreaCard({ area, large = false }: PracticeAreaCardProps)
           className="mx-auto mt-5 h-px w-14 bg-[#C8A96A] sm:mt-7"
         />
 
-        <h3 className="font-chosun mt-4 text-center text-[36px] font-normal leading-tight tracking-[-0.02em] text-[#102B52] sm:mt-6">
+        <h3 className="font-chosun mt-4 text-center text-[36px] font-normal leading-tight tracking-[-0.02em] text-[#0C1C36] sm:mt-6">
           {area.title}
         </h3>
 
         {large ? (
-          <p className="mt-4 break-keep text-center text-sm leading-7 text-[#102B52]/68 sm:mt-5">
+          <p className="mt-4 break-keep text-center text-sm leading-7 text-[#0C1C36]/68 sm:mt-5">
             {area.summary}
           </p>
         ) : null}
@@ -52,7 +52,7 @@ export function PracticeAreaCard({ area, large = false }: PracticeAreaCardProps)
           {area.services.map((item) => (
             <li
               key={item.title}
-              className="flex items-center gap-3 border-b border-[#E3E8EF]/70 py-2.5 text-base font-medium text-[#102B52] last:border-b-0 sm:gap-4 sm:py-3.5"
+              className="flex items-center gap-3 border-b border-[#E3E8EF]/70 py-2.5 text-base font-medium text-[#0C1C36] last:border-b-0 sm:gap-4 sm:py-3.5"
             >
               <span
                 aria-hidden="true"
@@ -65,7 +65,7 @@ export function PracticeAreaCard({ area, large = false }: PracticeAreaCardProps)
           ))}
         </ul>
 
-        <span className="mx-auto mt-auto inline-flex translate-y-2 items-center justify-center px-0 pb-2 pt-5 text-lg font-semibold text-[#8C6A2C] transition-colors sm:translate-y-3 sm:pb-3 sm:pt-4 sm:text-base sm:text-[#102B52] group-hover:text-[#6F5422]">
+        <span className="mx-auto mt-auto inline-flex translate-y-2 items-center justify-center px-0 pb-2 pt-5 text-lg font-semibold text-[#8C6A2C] transition-colors sm:translate-y-3 sm:pb-3 sm:pt-4 sm:text-base sm:text-[#0C1C36] group-hover:text-[#6F5422]">
           <span>자세히 보기</span>
           <span
             aria-hidden="true"

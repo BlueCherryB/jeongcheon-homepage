@@ -63,7 +63,7 @@ function FooterColumn({
 
 export function Footer() {
   return (
-    <footer className="bg-[#102B52] text-white">
+    <footer className="bg-[#0C1C36] text-white">
       <Container className="py-10">
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-[1.1fr_1.35fr_1fr] lg:gap-10">
           <div>

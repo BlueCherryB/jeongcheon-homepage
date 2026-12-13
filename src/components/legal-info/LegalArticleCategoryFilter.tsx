@@ -27,8 +27,8 @@ export function LegalArticleCategoryFilter({
                 className={[
                   "inline-flex min-w-20 items-center justify-center rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]",
                   isActive
-                    ? "border-[#102B52] bg-[#102B52] text-white"
-                    : "border-[#D3D9E2] bg-white text-[#102B52] hover:border-[#C8A96A] hover:text-[#8C6A2C]",
+                    ? "border-[#0C1C36] bg-[#0C1C36] text-white"
+                    : "border-[#D3D9E2] bg-white text-[#0C1C36] hover:border-[#C8A96A] hover:text-[#8C6A2C]",
                 ].join(" ")}
               >
                 {filter.label}

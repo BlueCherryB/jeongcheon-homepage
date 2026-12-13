@@ -21,7 +21,7 @@ export function CaseStudyList({
         <div
           aria-hidden="true"
           className={[
-            "mb-1 hidden rounded-md border border-[#E3E8EF] bg-white/45 px-10 py-3 text-sm font-semibold text-[#102B52] lg:grid lg:gap-8",
+            "mb-1 hidden rounded-md border border-[#E3E8EF] bg-white/45 px-10 py-3 text-sm font-semibold text-[#0C1C36] lg:grid lg:gap-8",
             showResultColumn
               ? "lg:grid-cols-[120px_minmax(0,1fr)_150px_168px]"
               : "lg:grid-cols-[120px_minmax(0,1fr)_168px]",
@@ -45,7 +45,7 @@ export function CaseStudyList({
           ))}
         </div>
       ) : (
-        <div className="rounded-lg border border-[#E3E8EF] bg-white px-6 py-12 text-center text-[#102B52]/70 shadow-[0_16px_40px_rgba(17,27,54,0.04)] sm:px-8">
+        <div className="rounded-lg border border-[#E3E8EF] bg-white px-6 py-12 text-center text-[#0C1C36]/70 shadow-[0_16px_40px_rgba(17,27,54,0.04)] sm:px-8">
           조건에 맞는 수행 사례가 없습니다.
         </div>
       )}

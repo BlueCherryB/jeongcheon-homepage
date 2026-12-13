@@ -36,7 +36,7 @@ export default async function LegalInfoPage({searchParams}: LegalInfoPageProps) 
   const articles = filterLegalArticles(await getLegalArticles(), activeCategory);
 
   return (
-    <main className="bg-[#FAFBFC] text-[#102B52]">
+    <main className="bg-[#FAFBFC] text-[#0C1C36]">
       <JsonLdScript
         id="legal-info-breadcrumb-structured-data"
         data={buildBreadcrumbStructuredData("/legal-info", [

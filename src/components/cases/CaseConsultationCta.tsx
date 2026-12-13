@@ -5,10 +5,10 @@ export function CaseConsultationCta() {
     <section className="mt-16 rounded-[22px] border border-[#E3E8EF] bg-[#FAFBFC] px-8 py-9 sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
       <div>
         <p className="text-sm font-semibold text-[#8C6A2C]">상담 안내</p>
-        <h2 className="font-chosun mt-3 text-[30px] font-normal leading-tight tracking-[-0.02em] text-[#102B52] sm:text-[36px]">
+        <h2 className="font-chosun mt-3 text-[30px] font-normal leading-tight tracking-[-0.02em] text-[#0C1C36] sm:text-[36px]">
           유사한 법적 문제가 있으신가요?
         </h2>
-        <p className="mt-4 max-w-2xl text-base leading-8 text-[#102B52]/75">
+        <p className="mt-4 max-w-2xl text-base leading-8 text-[#0C1C36]/75">
           의뢰인의 상황에 맞는 최적의 해결책을 제시해드립니다.
         </p>
       </div>

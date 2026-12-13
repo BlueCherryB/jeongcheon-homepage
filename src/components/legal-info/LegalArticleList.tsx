@@ -11,7 +11,7 @@ type LegalArticleListProps = {
 export function LegalArticleList({articles}: LegalArticleListProps) {
   if (articles.length === 0) {
     return (
-      <p className="border-y border-[#E3E8EF] py-16 text-center text-[#102B52]/65">
+      <p className="border-y border-[#E3E8EF] py-16 text-center text-[#0C1C36]/65">
         해당 분야의 법률 정보가 아직 없습니다.
       </p>
     );
@@ -42,7 +42,7 @@ export function LegalArticleList({articles}: LegalArticleListProps) {
                 <div className="flex items-center text-sm font-semibold text-[#8C6A2C]">
                   <span>{article.categoryLabel}</span>
                 </div>
-                <h2 className="mt-4 text-2xl font-semibold leading-snug text-[#102B52] transition-colors group-hover:text-[#8C6A2C] sm:text-[28px]">
+                <h2 className="mt-4 text-2xl font-semibold leading-snug text-[#0C1C36] transition-colors group-hover:text-[#8C6A2C] sm:text-[28px]">
                   {article.title}
                 </h2>
                 <p
@@ -55,7 +55,7 @@ export function LegalArticleList({articles}: LegalArticleListProps) {
                 >
                   {article.excerpt}
                 </p>
-                <span className="mt-5 inline-flex items-center text-sm font-semibold text-[#102B52] transition-colors group-hover:text-[#6F5422]">
+                <span className="mt-5 inline-flex items-center text-sm font-semibold text-[#0C1C36] transition-colors group-hover:text-[#6F5422]">
                   자세히 보기
                   <span
                     aria-hidden="true"

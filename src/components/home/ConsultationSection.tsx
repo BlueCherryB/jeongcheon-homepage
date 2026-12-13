@@ -60,17 +60,17 @@ function ConsultationInfoItem({
         {href ? (
           <a
             href={href}
-            className="mt-1 block break-words text-lg font-semibold text-[#102B52] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
+            className="mt-1 block break-words text-lg font-semibold text-[#0C1C36] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
           >
             {value}
           </a>
         ) : (
-          <p className="mt-1 break-keep text-lg font-semibold text-[#102B52]">
+          <p className="mt-1 break-keep text-lg font-semibold text-[#0C1C36]">
             {value}
           </p>
         )}
         {supportingText ? (
-          <p className="mt-1 text-sm leading-6 text-[#102B52]/65">
+          <p className="mt-1 text-sm leading-6 text-[#0C1C36]/65">
             {supportingText}
           </p>
         ) : null}
@@ -85,14 +85,14 @@ export function ConsultationSection() {
       <Container className="py-24 lg:py-28">
         <div className="text-center">
           <Eyebrow align="center">상담 안내</Eyebrow>
-          <h2 className="font-chosun mx-auto mt-9 max-w-4xl text-[28px] font-normal leading-[1.45] tracking-[-0.02em] text-[#102B52] sm:text-[34px] lg:text-[38px]">
+          <h2 className="font-chosun mx-auto mt-9 max-w-4xl text-[28px] font-normal leading-[1.45] tracking-[-0.02em] text-[#0C1C36] sm:text-[34px] lg:text-[38px]">
             <span className="block sm:inline">변호사가 직접 듣고,</span>
             <span aria-hidden="true" className="hidden sm:inline">
               {" "}
             </span>
             <span className="block sm:inline">직접 답합니다.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-7 text-[#102B52]/80 sm:text-[17px] lg:text-lg">
+          <p className="mx-auto mt-5 max-w-xl break-keep text-base leading-7 text-[#0C1C36]/80 sm:text-[17px] lg:text-lg">
             전화로 사건 내용을 간단히 말씀해 주시면
             <br className="sm:hidden" /> 상담 일정을 안내해 드립니다.
           </p>
@@ -155,7 +155,7 @@ export function ConsultationSection() {
                 />
               </div>
             </a>
-            <p className="mt-3 text-sm text-[#102B52]/60">
+            <p className="mt-3 text-sm text-[#0C1C36]/60">
               지도를 클릭하시면 네이버 지도로 이동합니다.
             </p>
           </div>

@@ -31,7 +31,7 @@ export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
   return (
     <section className="overflow-hidden border-b border-[#E3E8EF] bg-[#FAFBFC]">
       <Container className={hasImage ? "pt-12 pb-9 lg:py-20" : "pt-10 pb-8 lg:py-14"}>
-        <nav aria-label="Breadcrumb" className="text-sm text-[#102B52]/70">
+        <nav aria-label="Breadcrumb" className="text-sm text-[#0C1C36]/70">
           <ol className="flex flex-wrap items-center gap-3">
             <li>
               <Link
@@ -57,7 +57,7 @@ export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
             </li>
             <li
               aria-current="page"
-              className="hidden max-w-full text-[#102B52] sm:block"
+              className="hidden max-w-full text-[#0C1C36] sm:block"
             >
               {caseStudy.title}
             </li>
@@ -78,12 +78,12 @@ export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
             </p>
 
             <div className={hasImage ? "mt-4 max-w-[680px]" : "mt-4 max-w-4xl"}>
-              <h1 className="font-chosun text-[29px] font-normal leading-[1.5] tracking-[-0.02em] text-[#102B52] sm:text-[38px] lg:text-[42px]">
+              <h1 className="font-chosun text-[29px] font-normal leading-[1.5] tracking-[-0.02em] text-[#0C1C36] sm:text-[38px] lg:text-[42px]">
                 {caseStudy.title}
               </h1>
               {showResult ? (
                 <div className="mt-5 flex justify-end pr-3 sm:justify-start sm:pr-0">
-                  <div className="inline-flex max-w-full items-center rounded-full border border-[#D9C89E] bg-white px-5 py-2.5 text-base font-bold text-[#102B52] shadow-[0_14px_34px_rgba(17,27,54,0.07)] sm:px-6 sm:py-3 sm:text-[17px]">
+                  <div className="inline-flex max-w-full items-center rounded-full border border-[#D9C89E] bg-white px-5 py-2.5 text-base font-bold text-[#0C1C36] shadow-[0_14px_34px_rgba(17,27,54,0.07)] sm:px-6 sm:py-3 sm:text-[17px]">
                     <span className="shrink-0 text-sm text-[#8C6A2C] sm:text-base">
                       결과
                     </span>
@@ -94,7 +94,7 @@ export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
                     <span className="min-w-0">
                       <span className="block truncate">{caseStudy.result}</span>
                       {caseStudy.resultDetail ? (
-                        <span className="mt-0.5 block truncate text-xs font-semibold text-[#102B52]/72 sm:text-sm">
+                        <span className="mt-0.5 block truncate text-xs font-semibold text-[#0C1C36]/72 sm:text-sm">
                           {caseStudy.resultDetail}
                         </span>
                       ) : null}
@@ -104,7 +104,7 @@ export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
               ) : null}
             </div>
 
-            <div className="mt-6 hidden flex-wrap items-center gap-4 text-sm font-medium text-[#102B52]/70 sm:flex">
+            <div className="mt-6 hidden flex-wrap items-center gap-4 text-sm font-medium text-[#0C1C36]/70 sm:flex">
               {caseStudy.publishedAt ? (
                 <time dateTime={caseStudy.publishedAt}>
                   {caseStudy.displayDate ?? caseStudy.publishedAt}

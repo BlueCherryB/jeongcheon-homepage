@@ -64,7 +64,7 @@ export function CaseDetailContent({
             {caseStudy.keywords.map((keyword) => (
               <span
                 key={keyword}
-                className="rounded-full border border-[#E3E8EF] bg-[#FAFBFC] px-4 py-2 text-sm font-semibold text-[#102B52]"
+                className="rounded-full border border-[#E3E8EF] bg-[#FAFBFC] px-4 py-2 text-sm font-semibold text-[#0C1C36]"
               >
                 {keyword}
               </span>
@@ -78,7 +78,7 @@ export function CaseDetailContent({
           {caseStudy.relatedPracticeIds.map((practiceId) => (
             <span
               key={practiceId}
-              className="rounded-full border border-[#E3E8EF] bg-[#FAFBFC] px-4 py-2 text-sm font-medium text-[#102B52]/75"
+              className="rounded-full border border-[#E3E8EF] bg-[#FAFBFC] px-4 py-2 text-sm font-medium text-[#0C1C36]/75"
             >
               {practiceId}
             </span>
@@ -88,7 +88,7 @@ export function CaseDetailContent({
 
       {relatedCases.length > 0 ? (
         <section className="mt-12">
-          <h2 className="text-lg font-semibold text-[#102B52]">
+          <h2 className="text-lg font-semibold text-[#0C1C36]">
             관련 수행 사례
           </h2>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -114,7 +114,7 @@ export function CaseDetailContent({
         <Link
           href="/cases"
           aria-label="수행 사례 목록으로 이동"
-          className="inline-flex items-center justify-center border border-[#C8A96A] bg-white px-6 py-3 text-sm font-semibold text-[#102B52] transition-colors hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] max-sm:w-full"
+          className="inline-flex items-center justify-center border border-[#C8A96A] bg-white px-6 py-3 text-sm font-semibold text-[#0C1C36] transition-colors hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] max-sm:w-full"
         >
           목록
         </Link>

@@ -16,7 +16,7 @@ export function LegalArticleDetail({article}: LegalArticleDetailProps) {
   });
 
   return (
-    <main className="bg-white text-[#102B52]">
+    <main className="bg-white text-[#0C1C36]">
       <Container className="py-16 sm:py-20 lg:py-24">
         <article className="mx-auto max-w-4xl">
           <header className="border-b border-[#E3E8EF] pb-10 sm:pb-12">
@@ -45,8 +45,8 @@ export function LegalArticleDetail({article}: LegalArticleDetailProps) {
           </div>
 
           {article.source?.platform || article.source?.url ? (
-            <footer className="mt-12 border-t border-[#E3E8EF] pt-6 text-sm leading-6 text-[#102B52]/65">
-              <span className="font-semibold text-[#102B52]">출처</span>
+            <footer className="mt-12 border-t border-[#E3E8EF] pt-6 text-sm leading-6 text-[#0C1C36]/65">
+              <span className="font-semibold text-[#0C1C36]">출처</span>
               {article.source.platform ? <span className="ml-2">{article.source.platform}</span> : null}
               {article.source.url ? (
                 <a

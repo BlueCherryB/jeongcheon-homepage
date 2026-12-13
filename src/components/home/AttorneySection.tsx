@@ -29,7 +29,7 @@ export function AttorneySection() {
           <div>
             <Eyebrow align="centerOnMobile">{attorney.eyebrow}</Eyebrow>
 
-            <h2 className="font-chosun mt-4 text-center text-[36px] font-normal leading-tight tracking-[-0.02em] text-[#102B52] sm:mt-6 sm:text-left sm:text-[54px]">
+            <h2 className="font-chosun mt-4 text-center text-[36px] font-normal leading-tight tracking-[-0.02em] text-[#0C1C36] sm:mt-6 sm:text-left sm:text-[54px]">
               {attorney.name}
             </h2>
 
@@ -72,12 +72,12 @@ export function AttorneySection() {
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#102B52] text-base font-semibold text-[#C8A96A]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0C1C36] text-base font-semibold text-[#C8A96A]"
                   >
                     ✓
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-[#102B52] sm:text-base">
+                    <h3 className="text-lg font-semibold text-[#0C1C36] sm:text-base">
                       {strength.title}
                     </h3>
                     <p className="mt-1 text-[15px] leading-6 text-zinc-600 sm:text-sm">

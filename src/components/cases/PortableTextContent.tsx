@@ -78,7 +78,7 @@ function renderMarkedText(
       return (
         <a
           href={markDef.href}
-          className="font-semibold text-[#102B52] underline decoration-[#C8A96A]/60 underline-offset-4 transition-colors hover:text-[#8C6A2C]"
+          className="font-semibold text-[#0C1C36] underline decoration-[#C8A96A]/60 underline-offset-4 transition-colors hover:text-[#8C6A2C]"
         >
           {content}
         </a>
@@ -106,7 +106,7 @@ function getBlockString(block: CaseStudyPortableTextBlock, property: string): st
 }
 
 function headingColor(tone: PortableTextContentProps["tone"]): string {
-  return tone === "caseStudy" ? "text-[#18181B]" : "text-[#102B52]";
+  return tone === "caseStudy" ? "text-[#18181B]" : "text-[#0C1C36]";
 }
 
 function ArticleBlock({

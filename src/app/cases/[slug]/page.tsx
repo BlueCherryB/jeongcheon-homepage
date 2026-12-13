@@ -123,7 +123,7 @@ export default async function CaseDetailPage({ params }: CaseDetailPageProps) {
     .join(" ");
   return (
     <>
-      <main className="bg-white text-[#102B52]">
+      <main className="bg-white text-[#0C1C36]">
         <JsonLdScript
           id="case-study-structured-data"
           data={buildCaseStudyArticleStructuredData({

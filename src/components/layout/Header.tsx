@@ -42,12 +42,12 @@ export function Header() {
   }, [isMenuOpen]);
 
   return (
-    <header className="bg-[#102B52] text-white">
+    <header className="border-b border-[#E3E8EF] bg-white">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 md:hidden">
         <Link
           href="/"
           aria-label="법률사무소 정천 홈으로 이동"
-          className="inline-flex shrink-0 items-center gap-1.5 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]"
+          className="inline-flex shrink-0 items-center gap-1.5 text-[#0C1C36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0C1C36]"
           onClick={() => setIsMenuOpen(false)}
         >
           <span className="whitespace-nowrap text-[15px] font-semibold leading-none sm:text-base">
@@ -66,7 +66,7 @@ export function Header() {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setIsMenuOpen((open) => !open)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E3E8EF] text-[#0C1C36] transition-colors hover:border-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0C1C36]"
         >
           <span className="sr-only">{isMenuOpen ? "메뉴 닫기" : "메뉴 열기"}</span>
           <span
@@ -106,7 +106,7 @@ export function Header() {
           <nav
             id="mobile-navigation"
             aria-label="모바일 주요 메뉴"
-            className="absolute inset-y-0 right-0 w-[min(68vw,280px)] animate-[mobileDrawerIn_220ms_ease-out] bg-[#102B52] px-6 py-7 shadow-[-20px_0_44px_rgba(2,6,23,0.28)]"
+            className="absolute inset-y-0 right-0 w-[min(68vw,280px)] animate-[mobileDrawerIn_220ms_ease-out] bg-[#0C1C36] px-6 py-7 shadow-[-20px_0_44px_rgba(2,6,23,0.28)]"
           >
             <ul className="space-y-3 text-base font-semibold text-white">
               {mobileNavigationItems.map((item) => (
@@ -139,7 +139,7 @@ export function Header() {
         <Link
           href="/"
           aria-label="법률사무소 정천 홈으로 이동"
-          className="inline-flex shrink-0 items-center gap-1.5 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]"
+          className="inline-flex shrink-0 items-center gap-1.5 text-[#0C1C36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0C1C36]"
         >
           <span className="whitespace-nowrap text-[15px] font-semibold leading-none sm:text-base">
             법률사무소
@@ -153,12 +153,12 @@ export function Header() {
 
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
           <nav aria-label="주요 메뉴">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium text-white/90">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium text-[#1C2A3F]">
               {navigationItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="transition-colors hover:text-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]"
+                    className="transition-colors hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0C1C36]"
                   >
                     {item.label}
                   </Link>
@@ -167,7 +167,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <Button href="/#consultation" variant="accent" className="w-fit px-6 py-3">
+          <Button href="/#consultation" className="w-fit px-6 py-3">
             상담 예약
           </Button>
         </div>

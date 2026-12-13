@@ -24,10 +24,10 @@ export function AttorneyHero({ attorney }: AttorneyHeroProps) {
               />
             </div>
 
-            <p className="mt-15 text-[20px] font-semibold text-[#102B52]/75">
+            <p className="mt-15 text-[20px] font-semibold text-[#0C1C36]/75">
               {attorney.role}
             </p>
-            <h1 className="font-chosun mt-2 text-[44px] font-normal leading-tight tracking-[-0.02em] text-[#102B52] sm:text-[58px]">
+            <h1 className="font-chosun mt-2 text-[44px] font-normal leading-tight tracking-[-0.02em] text-[#0C1C36] sm:text-[58px]">
               {attorney.name}
             </h1>
 
@@ -45,11 +45,11 @@ export function AttorneyHero({ attorney }: AttorneyHeroProps) {
             </div>
 
             <div className="hidden sm:block">
-              <p className="font-chosun mt-5 whitespace-pre-line text-[30px] font-normal leading-[1.32] tracking-[-0.02em] text-[#102B52]">
+              <p className="font-chosun mt-5 whitespace-pre-line text-[30px] font-normal leading-[1.32] tracking-[-0.02em] text-[#0C1C36]">
                 {attorney.heroStatement}
               </p>
 
-              <p className="mt-6 max-w-2xl break-keep text-lg leading-8 text-[#102B52]/75">
+              <p className="mt-6 max-w-2xl break-keep text-lg leading-8 text-[#0C1C36]/75">
                 {attorney.heroDescription}
               </p>
             </div>

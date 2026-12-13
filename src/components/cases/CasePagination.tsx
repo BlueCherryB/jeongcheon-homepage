@@ -29,7 +29,7 @@ export function CasePagination({
               <Link
                 href={buildCasesHref({ category, page: currentPage - 1 })}
                 aria-label="이전 페이지"
-                className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E3E8EF] bg-white text-[#102B52] transition-colors hover:border-[#C8A96A] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
+                className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E3E8EF] bg-white text-[#0C1C36] transition-colors hover:border-[#C8A96A] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
               >
                 ‹
               </Link>
@@ -55,8 +55,8 @@ export function CasePagination({
                   className={[
                     "flex h-9 w-9 items-center justify-center rounded-md border text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]",
                     isCurrent
-                      ? "border-[#102B52] bg-[#102B52] text-white"
-                      : "border-[#E3E8EF] bg-white text-[#102B52] hover:border-[#C8A96A] hover:text-[#8C6A2C]",
+                      ? "border-[#0C1C36] bg-[#0C1C36] text-white"
+                      : "border-[#E3E8EF] bg-white text-[#0C1C36] hover:border-[#C8A96A] hover:text-[#8C6A2C]",
                   ].join(" ")}
                 >
                   {page}
@@ -70,7 +70,7 @@ export function CasePagination({
               <Link
                 href={buildCasesHref({ category, page: currentPage + 1 })}
                 aria-label="다음 페이지"
-                className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E3E8EF] bg-white text-[#102B52] transition-colors hover:border-[#C8A96A] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
+                className="flex h-9 w-9 items-center justify-center rounded-md border border-[#E3E8EF] bg-white text-[#0C1C36] transition-colors hover:border-[#C8A96A] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
               >
                 ›
               </Link>
@@ -87,7 +87,7 @@ export function CasePagination({
         </ul>
       </nav>
 
-      <p className="text-sm text-[#102B52]/70">
+      <p className="text-sm text-[#0C1C36]/70">
         총 {totalCount}건 <span aria-hidden="true">|</span> {currentPage} /{" "}
         {totalPages} 페이지
       </p>

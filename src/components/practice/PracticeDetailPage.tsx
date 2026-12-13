@@ -29,7 +29,7 @@ function SectionTitle({
   return (
     <div>
       <p className="text-sm font-semibold text-[#8C6A2C]">{eyebrow}</p>
-      <h2 className="font-chosun mt-3 text-[32px] font-normal tracking-[-0.02em] text-[#102B52]">
+      <h2 className="font-chosun mt-3 text-[32px] font-normal tracking-[-0.02em] text-[#0C1C36]">
         {title}
       </h2>
     </div>
@@ -61,7 +61,7 @@ function CertificateSection({ area }: { area: PracticeArea }) {
 
   return (
     <div className="mx-auto mt-10 max-w-5xl border-t border-[#E3E8EF] pt-8 text-center">
-      <h3 className="font-chosun text-[26px] font-normal tracking-[-0.02em] text-[#102B52]">
+      <h3 className="font-chosun text-[26px] font-normal tracking-[-0.02em] text-[#0C1C36]">
         {certificate.heading}
       </h3>
       <div className="mx-auto mt-6 w-full max-w-[380px] overflow-hidden rounded-[12px] border border-[#E3E8EF] bg-white p-2 shadow-[0_14px_34px_rgba(17,27,54,0.08)] sm:max-w-[440px]">
@@ -85,7 +85,7 @@ export function PracticeDetailPage({
   const casesHref = buildCasesHref({ category: area.category, page: 1 });
 
   return (
-    <main className="bg-white text-[#102B52]">
+    <main className="bg-white text-[#0C1C36]">
       <section className="bg-[#FAFBFC]">
         <Container className="py-20 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-[0.6fr_0.4fr] lg:items-center">
@@ -93,10 +93,10 @@ export function PracticeDetailPage({
               <p className="text-base font-semibold tracking-wide text-[#8C6A2C]">
                 {area.eyebrow}
               </p>
-              <h1 className="font-chosun mt-5 text-[46px] font-normal leading-tight tracking-[-0.02em] text-[#102B52] sm:text-[58px]">
+              <h1 className="font-chosun mt-5 text-[46px] font-normal leading-tight tracking-[-0.02em] text-[#0C1C36] sm:text-[58px]">
                 {area.title}
               </h1>
-              <p className="mt-6 max-w-2xl break-keep text-lg leading-8 text-[#102B52]/72">
+              <p className="mt-6 max-w-2xl break-keep text-lg leading-8 text-[#0C1C36]/72">
                 {area.summary}
               </p>
             </div>
@@ -124,8 +124,8 @@ export function PracticeDetailPage({
                       className={[
                         "inline-flex min-w-24 items-center justify-center rounded-full border px-6 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]",
                         isActive
-                          ? "border-[#102B52] bg-[#102B52] text-white"
-                          : "border-[#D3D9E2] bg-white text-[#102B52] hover:border-[#C8A96A] hover:text-[#8C6A2C]",
+                          ? "border-[#0C1C36] bg-[#0C1C36] text-white"
+                          : "border-[#D3D9E2] bg-white text-[#0C1C36] hover:border-[#C8A96A] hover:text-[#8C6A2C]",
                       ].join(" ")}
                     >
                       {item.title}
@@ -142,8 +142,8 @@ export function PracticeDetailPage({
         <Container className="py-18 lg:py-20">
           <div className="grid gap-10 lg:grid-cols-[0.35fr_0.65fr]">
             <SectionTitle eyebrow="Overview" title="사건을 이해하는 방식" />
-            <div className="space-y-5 break-keep text-base leading-8 text-[#102B52]/72">
-              <h2 className="font-chosun text-[25px] font-normal leading-[1.55] tracking-[-0.02em] text-[#102B52] sm:text-[28px] sm:leading-normal">
+            <div className="space-y-5 break-keep text-base leading-8 text-[#0C1C36]/72">
+              <h2 className="font-chosun text-[25px] font-normal leading-[1.55] tracking-[-0.02em] text-[#0C1C36] sm:text-[28px] sm:leading-normal">
                 {area.introductionTitle}
               </h2>
               {area.introduction.map((paragraph) => (
@@ -161,7 +161,7 @@ export function PracticeDetailPage({
             {area.trustItems.map((item) => (
               <div key={item.title} className="rounded-[14px] border border-[#E3E8EF] bg-white p-6">
                 <p className="text-sm font-semibold text-[#8C6A2C]">{item.title}</p>
-                <p className="mt-3 break-keep text-sm leading-7 text-[#102B52]/68">
+                <p className="mt-3 break-keep text-sm leading-7 text-[#0C1C36]/68">
                   {item.description}
                 </p>
               </div>
@@ -177,8 +177,8 @@ export function PracticeDetailPage({
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {area.services.map((service) => (
               <div key={service.title} className="border-t border-[#E3E8EF] pt-5">
-                <p className="font-semibold text-[#102B52]">{service.title}</p>
-                <p className="mt-2 break-keep text-sm leading-7 text-[#102B52]/65">
+                <p className="font-semibold text-[#0C1C36]">{service.title}</p>
+                <p className="mt-2 break-keep text-sm leading-7 text-[#0C1C36]/65">
                   {service.description}
                 </p>
               </div>
@@ -196,8 +196,8 @@ export function PracticeDetailPage({
                 <p className="text-sm font-semibold text-[#8C6A2C]">
                   0{index + 1}
                 </p>
-                <p className="mt-4 font-semibold text-[#102B52]">{step.title}</p>
-                <p className="mt-3 break-keep text-sm leading-7 text-[#102B52]/65">
+                <p className="mt-4 font-semibold text-[#0C1C36]">{step.title}</p>
+                <p className="mt-3 break-keep text-sm leading-7 text-[#0C1C36]/65">
                   {step.description}
                 </p>
               </li>
@@ -213,7 +213,7 @@ export function PracticeDetailPage({
               <SectionTitle eyebrow="Cases" title="관련 수행 사례" />
               <Link
                 href={casesHref}
-                className="text-sm font-semibold text-[#102B52] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]"
+                className="text-sm font-semibold text-[#0C1C36] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]"
               >
                 {area.title} 사례 더 보기 →
               </Link>
@@ -227,7 +227,7 @@ export function PracticeDetailPage({
         </section>
       ) : null}
 
-      <section className="bg-[#102B52]">
+      <section className="bg-[#0C1C36]">
         <Container className="py-14">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div>

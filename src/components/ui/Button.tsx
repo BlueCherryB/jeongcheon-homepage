@@ -3,18 +3,15 @@ import type { ReactNode } from "react";
 type ButtonProps = {
   children: ReactNode;
   href: string;
-  variant?: "primary" | "secondary" | "accent";
+  variant?: "primary" | "secondary";
   className?: string;
 };
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "border-[#102B52] bg-[#102B52] text-white hover:bg-[#0B2142] focus-visible:outline-[#102B52]",
+    "border-[#0C1C36] bg-[#0C1C36] text-white hover:bg-[#081428] focus-visible:outline-[#0C1C36]",
   secondary:
-    "border-zinc-300 bg-white text-[#102B52] hover:bg-zinc-50 focus-visible:outline-[#C8A96A]",
-  // Gold button for use on the navy header.
-  accent:
-    "border-[#C8A96A] bg-[#C8A96A] text-[#102B52] hover:border-[#D6BA80] hover:bg-[#D6BA80] focus-visible:outline-[#C8A96A]",
+    "border-zinc-300 bg-white text-[#0C1C36] hover:bg-zinc-50 focus-visible:outline-[#C8A96A]",
 };
 
 export function Button({
