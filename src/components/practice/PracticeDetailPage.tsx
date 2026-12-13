@@ -64,7 +64,7 @@ function CertificateSection({ area }: { area: PracticeArea }) {
       <h3 className="font-chosun text-[26px] font-normal tracking-[-0.02em] text-[#0C1C36]">
         {certificate.heading}
       </h3>
-      <div className="mx-auto mt-6 w-full max-w-[380px] overflow-hidden rounded-[12px] border border-[#E3E8EF] bg-white p-2 shadow-[0_14px_34px_rgba(17,27,54,0.08)] sm:max-w-[440px]">
+      <div className="mx-auto mt-6 w-full max-w-[380px] overflow-hidden rounded-[12px] border border-[#E3E8EF] bg-white p-2 shadow-[0_14px_34px_rgba(12,28,54,0.08)] sm:max-w-[440px]">
         <Image
           src={certificate.imageSrc}
           alt={certificate.imageAlt}
@@ -101,7 +101,7 @@ export function PracticeDetailPage({
               </p>
             </div>
             <div className="hidden justify-start sm:flex lg:justify-end">
-              <div className="flex h-44 w-44 items-center justify-center rounded-full border border-[#E3E8EF] bg-white text-[#8C6A2C] shadow-[0_18px_48px_rgba(17,27,54,0.06)]">
+              <div className="flex h-44 w-44 items-center justify-center rounded-full border border-[#E3E8EF] bg-white text-[#8C6A2C] shadow-[0_18px_48px_rgba(12,28,54,0.06)]">
                 <PracticeAreaIcon type={area.icon} className="h-24 w-24" />
               </div>
             </div>

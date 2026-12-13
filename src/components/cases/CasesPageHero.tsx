@@ -38,7 +38,7 @@ export function CasesPageHero() {
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-1/2 hidden h-52 w-[42%] -translate-y-1/2 lg:block"
         >
-          <div className="absolute inset-y-0 right-0 w-full bg-[linear-gradient(90deg,rgba(250,248,244,0)_0%,rgba(255,255,255,0.72)_38%,rgba(250,248,244,0)_100%)]" />
+          <div className="absolute inset-y-0 right-0 w-full bg-[linear-gradient(90deg,rgba(250,251,252,0)_0%,rgba(255,255,255,0.72)_38%,rgba(250,251,252,0)_100%)]" />
           <div className="absolute bottom-9 right-12 h-px w-72 bg-[#C8A96A]/40" />
           <div className="absolute bottom-16 right-20 h-px w-56 bg-[#0C1C36]/10" />
           <div className="absolute bottom-[5.75rem] right-28 h-px w-64 bg-[#0C1C36]/10" />

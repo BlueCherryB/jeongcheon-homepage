@@ -83,7 +83,7 @@ export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
               </h1>
               {showResult ? (
                 <div className="mt-5 flex justify-end pr-3 sm:justify-start sm:pr-0">
-                  <div className="inline-flex max-w-full items-center rounded-full border border-[#D9C89E] bg-white px-5 py-2.5 text-base font-bold text-[#0C1C36] shadow-[0_14px_34px_rgba(17,27,54,0.07)] sm:px-6 sm:py-3 sm:text-[17px]">
+                  <div className="inline-flex max-w-full items-center rounded-full border border-[#D9C89E] bg-white px-5 py-2.5 text-base font-bold text-[#0C1C36] shadow-[0_14px_34px_rgba(12,28,54,0.07)] sm:px-6 sm:py-3 sm:text-[17px]">
                     <span className="shrink-0 text-sm text-[#8C6A2C] sm:text-base">
                       결과
                     </span>
@@ -118,7 +118,7 @@ export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
           {hasImage && imageSrc && imageAsset ? (
             <div
               className={[
-                "hidden overflow-hidden rounded-[22px] shadow-[0_24px_70px_rgba(17,27,54,0.08)] lg:flex lg:w-[340px] lg:items-center lg:justify-center",
+                "hidden overflow-hidden rounded-[22px] shadow-[0_24px_70px_rgba(12,28,54,0.08)] lg:flex lg:w-[340px] lg:items-center lg:justify-center",
                 isDocumentImage
                   ? "bg-[#FAFBFC] p-3"
                   : "relative aspect-[3/4] bg-[#D3D9E2]",

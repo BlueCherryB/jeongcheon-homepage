@@ -45,7 +45,7 @@ export function CaseStudyList({
           ))}
         </div>
       ) : (
-        <div className="rounded-lg border border-[#E3E8EF] bg-white px-6 py-12 text-center text-[#0C1C36]/70 shadow-[0_16px_40px_rgba(17,27,54,0.04)] sm:px-8">
+        <div className="rounded-lg border border-[#E3E8EF] bg-white px-6 py-12 text-center text-[#0C1C36]/70 shadow-[0_16px_40px_rgba(12,28,54,0.04)] sm:px-8">
           조건에 맞는 수행 사례가 없습니다.
         </div>
       )}

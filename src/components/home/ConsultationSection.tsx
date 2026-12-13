@@ -99,7 +99,7 @@ export function ConsultationSection() {
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[0.46fr_0.54fr] lg:items-stretch">
-          <div className="flex h-full flex-col justify-center rounded-[22px] border border-[#E3E8EF] bg-white px-7 py-8 shadow-[0_18px_54px_rgba(17,27,54,0.05)] sm:px-8 lg:py-10">
+          <div className="flex h-full flex-col justify-center rounded-[22px] border border-[#E3E8EF] bg-white px-7 py-8 shadow-[0_18px_54px_rgba(12,28,54,0.05)] sm:px-8 lg:py-10">
             <div>
               <ConsultationInfoItem
                 icon="phone"
@@ -134,7 +134,7 @@ export function ConsultationSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="네이버 지도에서 법률사무소 정천 위치 보기"
-              className="group block rounded-[22px] border border-[#E3E8EF] bg-white p-3 shadow-[0_18px_54px_rgba(17,27,54,0.06)] transition-colors hover:border-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] lg:flex-1"
+              className="group block rounded-[22px] border border-[#E3E8EF] bg-white p-3 shadow-[0_18px_54px_rgba(12,28,54,0.06)] transition-colors hover:border-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] lg:flex-1"
             >
               <div className="relative aspect-[1086/1448] overflow-hidden rounded-[16px] bg-[#F1F4F8] sm:hidden">
                 <Image

@@ -36,7 +36,7 @@ export function CaseStudyCard({
       href={`/cases/${caseStudy.slug}`}
       aria-label={`${caseStudy.title} 사례 자세히 보기`}
       className={[
-        "group block rounded-lg border border-[#E3E8EF] bg-white px-6 shadow-[0_16px_40px_rgba(17,27,54,0.06)] transition duration-300 ease-out hover:-translate-y-1 hover:border-[#C8A96A] hover:shadow-[0_24px_64px_rgba(17,27,54,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] sm:px-8 lg:px-10",
+        "group block rounded-lg border border-[#E3E8EF] bg-white px-6 shadow-[0_16px_40px_rgba(12,28,54,0.06)] transition duration-300 ease-out hover:-translate-y-1 hover:border-[#C8A96A] hover:shadow-[0_24px_64px_rgba(12,28,54,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] sm:px-8 lg:px-10",
         isBoard ? "py-6" : "py-7",
       ].join(" ")}
     >

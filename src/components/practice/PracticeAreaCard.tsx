@@ -14,7 +14,7 @@ export function PracticeAreaCard({ area, large = false }: PracticeAreaCardProps)
       href={area.href}
       aria-label={`${area.title} 업무 분야 자세히 보기`}
       className={[
-        "group flex flex-col rounded-[22px] border border-[#E3E8EF] bg-white shadow-[0_18px_50px_rgba(17,27,54,0.07)] transition duration-300 ease-out hover:-translate-y-1.5 hover:border-[#C8A96A]/70 hover:shadow-[0_24px_70px_rgba(17,27,54,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]",
+        "group flex flex-col rounded-[22px] border border-[#E3E8EF] bg-white shadow-[0_18px_50px_rgba(12,28,54,0.07)] transition duration-300 ease-out hover:-translate-y-1.5 hover:border-[#C8A96A]/70 hover:shadow-[0_24px_70px_rgba(12,28,54,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]",
         large
           ? "min-h-[430px] px-7 py-8 sm:min-h-[500px] sm:px-9 sm:py-11"
           : "min-h-[410px] px-7 py-8 sm:min-h-[470px] sm:px-10 sm:py-12",

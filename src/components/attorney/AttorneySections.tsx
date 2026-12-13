@@ -84,7 +84,7 @@ export function AttorneySections({
     <>
       <section className="relative">
         <Container className="pt-0 pb-12">
-          <div className="grid grid-cols-3 overflow-hidden rounded-[22px] border border-[#E3E8EF] bg-white shadow-[0_18px_54px_rgba(17,27,54,0.05)] sm:grid-cols-2 lg:grid-cols-6">
+          <div className="grid grid-cols-3 overflow-hidden rounded-[22px] border border-[#E3E8EF] bg-white shadow-[0_18px_54px_rgba(12,28,54,0.05)] sm:grid-cols-2 lg:grid-cols-6">
             {attorney.credentials.map((credential) => (
               <div
                 key={credential.id}

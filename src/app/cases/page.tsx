@@ -64,7 +64,7 @@ export default async function CasesPage({ searchParams }: CasesPageProps) {
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <CaseCategoryFilter activeCategory={activeCategory} />
 
-            <label className="flex w-full max-w-48 items-center justify-between rounded-md border border-[#E3E8EF] bg-white px-5 py-3 text-sm font-semibold text-[#0C1C36] shadow-[0_10px_24px_rgba(17,27,54,0.04)] md:w-48">
+            <label className="flex w-full max-w-48 items-center justify-between rounded-md border border-[#E3E8EF] bg-white px-5 py-3 text-sm font-semibold text-[#0C1C36] shadow-[0_10px_24px_rgba(12,28,54,0.04)] md:w-48">
               <span className="sr-only">정렬</span>
               <select
                 className="w-full appearance-none bg-transparent font-semibold outline-none"

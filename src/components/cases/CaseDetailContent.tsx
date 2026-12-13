@@ -27,7 +27,7 @@ export function CaseDetailContent({
 
   return (
     <Container className="pt-6 pb-10 lg:py-20">
-      <div className="lg:rounded-[22px] lg:border lg:border-[#E3E8EF] lg:bg-white lg:px-12 lg:shadow-[0_18px_54px_rgba(17,27,54,0.05)]">
+      <div className="lg:rounded-[22px] lg:border lg:border-[#E3E8EF] lg:bg-white lg:px-12 lg:shadow-[0_18px_54px_rgba(12,28,54,0.05)]">
         {hasArticleBody ? (
           <div className="py-8 max-lg:[&_h3]:text-xl lg:py-12">
             <PortableTextContent
