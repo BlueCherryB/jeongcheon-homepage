@@ -54,11 +54,20 @@ export function HeroSection() {
             <span className="block text-[#D4B97F]">{hero.titleAccent}</span>
           </h1>
 
-          <p className="mt-6 whitespace-pre-line break-keep text-[15px] leading-[1.8] text-white/80 sm:mt-7 sm:text-lg">
-            {hero.description}
+          <p className="mt-6 break-keep text-[15px] leading-[1.8] text-white/80 sm:mt-7 sm:text-lg">
+            {hero.descriptionLines.map((line) => (
+              <span key={line.join(" ")} className="block">
+                {line.map((chunk, index) => (
+                  <span key={chunk} className="block sm:inline">
+                    {index > 0 ? <span className="hidden sm:inline"> </span> : null}
+                    {chunk}
+                  </span>
+                ))}
+              </span>
+            ))}
           </p>
 
-          <div className="mt-9 w-full max-w-xl sm:mt-10 lg:w-[calc(38vw_-_max(64px,_(100vw_-_1440px)_/_2))] lg:min-w-[340px] lg:max-w-none">
+          <div className="mt-9 w-full max-w-xl sm:mt-10 lg:w-[calc(38vw_-_max(64px,_(100vw_-_1440px)_/_2))] lg:min-w-[380px] lg:max-w-none">
             <SearchForm variant="hero" />
           </div>
         </div>
