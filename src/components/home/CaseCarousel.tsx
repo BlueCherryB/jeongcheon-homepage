@@ -25,7 +25,10 @@ const desktopSpeed = 30;
 const mobileSpeed = 22;
 const resumeDelayAfterHoverMs = 500;
 const resumeDelayAfterSnapMs = 1000;
-const dragThresholdPx = 6;
+// Touch taps wobble a few pixels; only larger moves count as a drag.
+const dragThresholdPx = 10;
+// After a drag, ignore a click only if it arrives within this window.
+const dragClickGuardMs = 350;
 // A release counts as a flick above this speed (px/ms) ...
 const flickVelocity = 0.35;
 // ... or as a deliberate swipe past this share of one card.
@@ -75,7 +78,7 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
     dragging: boolean;
     samples: { x: number; t: number }[];
   } | null>(null);
-  const suppressClickRef = useRef(false);
+  const suppressClickUntilRef = useRef(0);
 
   const frameRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
@@ -296,6 +299,8 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
     if (event.pointerType === "mouse") return;
     touchRef.current = true;
     velocityRef.current = 0;
+    // A new touch is a fresh gesture: never carry over a drag's click guard.
+    suppressClickUntilRef.current = 0;
     // A finger on the cards stops any snap in progress where it is.
     pendingShiftRef.current = 0;
     snappingRef.current = false;
@@ -341,7 +346,7 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
       return;
     }
 
-    suppressClickRef.current = true;
+    suppressClickUntilRef.current = performance.now() + dragClickGuardMs;
 
     // Finger speed over roughly the last 100ms (px/ms, negative = to the left).
     const recent = drag.samples.filter(
@@ -368,11 +373,11 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
   };
 
   const onClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
-    if (suppressClickRef.current) {
+    if (performance.now() < suppressClickUntilRef.current) {
       event.preventDefault();
       event.stopPropagation();
-      suppressClickRef.current = false;
     }
+    suppressClickUntilRef.current = 0;
   };
 
   const onFocus = (event: ReactFocusEvent<HTMLDivElement>) => {
