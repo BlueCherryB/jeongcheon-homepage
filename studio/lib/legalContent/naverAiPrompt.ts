@@ -90,7 +90,7 @@ export function formatNaverAiExpansionPrompt({
   rawSource,
 }: NaverAiPromptInput): string {
   const title = content.title ?? fallbackTitle
-  const contentType = content.documentType === 'caseStudy' ? '수행 사례' : '법률 정보'
+  const contentType = content.documentType === 'caseStudy' ? '업무 사례' : '법률 정보'
   const facts = getNormalizedFacts(content)
   const source = rawSource?.trim()
 

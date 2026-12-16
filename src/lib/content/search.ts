@@ -28,12 +28,12 @@ function optionalTrimmedString(value: unknown): string | undefined {
 }
 
 function getContentTypeLabel(contentType: SearchResultContentType): SearchResult["contentTypeLabel"] {
-  return contentType === "caseStudy" ? "수행 사례" : "법률 정보";
+  return contentType === "caseStudy" ? "업무 사례" : "법률 정보";
 }
 
 function getCategoryLabel(contentType: SearchResultContentType, category: string): string {
   if (contentType === "caseStudy") {
-    return caseStudyCategoryLabels[category as CaseStudyCategory] ?? "수행 사례";
+    return caseStudyCategoryLabels[category as CaseStudyCategory] ?? "업무 사례";
   }
 
   return legalArticleCategoryLabels[category as LegalArticleCategory] ?? "법률 정보";

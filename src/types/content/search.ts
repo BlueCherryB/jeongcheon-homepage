@@ -3,7 +3,7 @@ export type SearchResultContentType = "caseStudy" | "legalArticle";
 export type SearchResult = {
   id: string;
   contentType: SearchResultContentType;
-  contentTypeLabel: "수행 사례" | "법률 정보";
+  contentTypeLabel: "업무 사례" | "법률 정보";
   title: string;
   slug: string;
   categoryLabel: string;

@@ -131,10 +131,10 @@ export const homepageContent = {
   },
   cases: {
     id: "cases",
-    eyebrow: "수행 사례",
-    heading: "정천의 수행 사례를\n소개합니다.",
+    eyebrow: "업무 사례",
+    heading: "정천의 업무 사례를\n소개합니다.",
     disclaimer: "개별 사건의 결과는 사안에 따라 다를 수 있습니다.",
-    viewAllLabel: "전체 수행 사례 보기",
+    viewAllLabel: "업무 사례 게시판",
     viewAllHref: "/cases",
   },
   articles: {

@@ -50,7 +50,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             {query ? `'${query}' 검색 결과` : "통합 검색"}
           </h1>
           <p className="mt-5 text-base leading-8 text-zinc-600 sm:text-lg">
-            수행 사례와 법률 정보에서 필요한 내용을 찾아보세요.
+            업무 사례와 법률 정보에서 필요한 내용을 찾아보세요.
           </p>
         </header>
 

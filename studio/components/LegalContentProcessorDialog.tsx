@@ -184,7 +184,7 @@ export function LegalContentProcessorDialog({
     category,
     rawSource,
   })
-  const documentLabel = documentType === 'caseStudy' ? '수행 사례' : '법률 정보'
+  const documentLabel = documentType === 'caseStudy' ? '업무 사례' : '법률 정보'
 
   return (
     <Box padding={4} style={{maxHeight: '72vh', overflowY: 'auto'}}>

@@ -105,7 +105,7 @@ async function isUniqueCaseSlug(
     },
   )
 
-  return duplicateId ? '이미 사용 중인 수행 사례 주소입니다.' : true
+  return duplicateId ? '이미 사용 중인 업무 사례 주소입니다.' : true
 }
 
 function validateUniqueCaseSlug(value: unknown, context: unknown): Promise<true | string> {
@@ -158,7 +158,7 @@ function validateSortOrder(value: unknown, context: unknown): Promise<true | str
 
 export const caseStudy = defineType({
   name: 'caseStudy',
-  title: '수행 사례',
+  title: '업무 사례',
   type: 'document',
   __experimental_formPreviewTitle: false,
   initialValue: async (_params, context) => ({
@@ -181,7 +181,7 @@ export const caseStudy = defineType({
       title: '제목',
       type: 'string',
       group: 'basic',
-      description: '수행 사례 목록과 상세 페이지에 표시되는 제목입니다.',
+      description: '업무 사례 목록과 상세 페이지에 표시되는 제목입니다.',
       validation: (Rule) => Rule.max(120).error('제목은 120자 이내로 입력해주세요.'),
     }),
     defineField({
@@ -235,7 +235,7 @@ export const caseStudy = defineType({
             context.document?.category === 'advisory' ||
             (typeof value === 'string' && value.trim())
               ? true
-              : '기타 이외의 수행 사례에는 사건 결과를 입력해주세요.',
+              : '기타 이외의 업무 사례에는 사건 결과를 입력해주세요.',
           )
           .error('사건 결과를 확인해주세요.'),
     }),
@@ -298,7 +298,7 @@ export const caseStudy = defineType({
       title: '대표 이미지',
       type: 'object',
       group: 'basic',
-      description: '홈페이지, 수행 사례 목록, 상세 페이지에 사용할 수 있는 이미지입니다.',
+      description: '홈페이지, 업무 사례 목록, 상세 페이지에 사용할 수 있는 이미지입니다.',
       fields: [
         defineField({
           name: 'image',
@@ -402,7 +402,7 @@ export const caseStudy = defineType({
       // legacy split-body cases alike.
       group: ['simpleWriting', 'basic'],
       description:
-        '선택 항목입니다. 입력하면 수행 사례 목록·홈 화면 카드에 이 문구가 먼저 표시되고, SEO 탭의 설명이 비어 있으면 검색 결과 설명으로도 쓰입니다. 비워두면 본문 첫 문단이 자동으로 사용됩니다. 1~2문장, 120자 안팎을 권장합니다.',
+        '선택 항목입니다. 입력하면 업무 사례 목록·홈 화면 카드에 이 문구가 먼저 표시되고, SEO 탭의 설명이 비어 있으면 검색 결과 설명으로도 쓰입니다. 비워두면 본문 첫 문단이 자동으로 사용됩니다. 1~2문장, 120자 안팎을 권장합니다.',
       validation: (Rule) => [
         Rule.custom((value) =>
           value === undefined || value.trim().length > 0

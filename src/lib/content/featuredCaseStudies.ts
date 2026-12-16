@@ -10,14 +10,17 @@ import type {
   CaseStudyListItem,
 } from "@/types/content/caseStudy";
 
-const featuredCaseStudyLimit = 8;
+// Up to this many cases per category are featured on the home page.
+const featuredPerCategory = 6;
 
-const featuredCategoryCounts: ReadonlyArray<
-  Readonly<{ category: CaseStudyCategory; count: number }>
-> = [
-  { category: "criminal", count: 5 },
-  { category: "civil", count: 2 },
-  { category: "family", count: 1 },
+// Order of the mixed "전체" view: criminal cases come up most often.
+const interleavePattern: readonly CaseStudyCategory[] = [
+  "criminal",
+  "civil",
+  "criminal",
+  "family",
+  "civil",
+  "advisory",
 ];
 
 const koreanDateFormatter = new Intl.DateTimeFormat("en-CA", {
@@ -82,6 +85,30 @@ function uniqueCaseStudies(
   return [...uniqueById.values()];
 }
 
+function interleaveByCategory(
+  groups: ReadonlyMap<CaseStudyCategory, CaseStudyListItem[]>,
+): CaseStudyListItem[] {
+  const queues = new Map(
+    [...groups].map(([category, items]) => [category, [...items]]),
+  );
+  const ordered: CaseStudyListItem[] = [];
+  const total = [...queues.values()].reduce(
+    (sum, items) => sum + items.length,
+    0,
+  );
+
+  while (ordered.length < total) {
+    for (const category of interleavePattern) {
+      const next = queues.get(category)?.shift();
+      if (next) ordered.push(next);
+    }
+  }
+
+  return ordered;
+}
+
+// Up to six cases per category (a daily shuffle within each), mixed so the
+// "전체" view alternates categories. Categories with fewer cases show all.
 function selectFeaturedCaseStudies(
   caseStudies: readonly CaseStudyListItem[],
   rotationDateKey: string,
@@ -90,43 +117,18 @@ function selectFeaturedCaseStudies(
     uniqueCaseStudies(caseStudies),
     rotationDateKey,
   );
-  const selectedCaseStudies: CaseStudyListItem[] = [];
-  const selectedIds = new Set<string>();
+  const groups = new Map<CaseStudyCategory, CaseStudyListItem[]>();
 
-  for (const { category, count } of featuredCategoryCounts) {
-    let selectedForCategory = 0;
-
-    for (const caseStudy of shuffledCaseStudies) {
-      if (
-        selectedCaseStudies.length >= featuredCaseStudyLimit ||
-        selectedIds.has(caseStudy.id) ||
-        caseStudy.category !== category
-      ) {
-        continue;
-      }
-
-      selectedCaseStudies.push(caseStudy);
-      selectedIds.add(caseStudy.id);
-      selectedForCategory += 1;
-
-      if (selectedForCategory === count) {
-        break;
-      }
-    }
+  for (const category of new Set(interleavePattern)) {
+    groups.set(
+      category,
+      shuffledCaseStudies
+        .filter((caseStudy) => caseStudy.category === category)
+        .slice(0, featuredPerCategory),
+    );
   }
 
-  for (const caseStudy of shuffledCaseStudies) {
-    if (selectedCaseStudies.length >= featuredCaseStudyLimit) {
-      break;
-    }
-
-    if (!selectedIds.has(caseStudy.id)) {
-      selectedCaseStudies.push(caseStudy);
-      selectedIds.add(caseStudy.id);
-    }
-  }
-
-  return selectedCaseStudies;
+  return interleaveByCategory(groups);
 }
 
 export function selectDailyFeaturedCaseStudies(

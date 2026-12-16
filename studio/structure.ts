@@ -29,11 +29,11 @@ export const structure: StructureResolver = (S) =>
     .items([
       S.listItem()
         .id('caseStudies')
-        .title('수행 사례')
+        .title('업무 사례')
         .child(
           S.list()
             .id('caseStudyCategories')
-            .title('수행사례')
+            .title('업무사례')
             .items([
               S.listItem()
                 .id('allCaseStudies')
@@ -125,12 +125,12 @@ export const structure: StructureResolver = (S) =>
                 ),
               S.listItem()
                 .id('advisoryCaseStudies')
-                .title('기타 수행사례')
+                .title('기타 업무사례')
                 .schemaType('caseStudy')
                 .child(
                   S.documentList()
                     .id('advisoryCaseStudiesList')
-                    .title('기타 수행사례')
+                    .title('기타 업무사례')
                     .schemaType('caseStudy')
                     .filter('_type == $type && !(_id in path("drafts.**")) && category == $category')
                     .params({type: 'caseStudy', category: 'advisory'})
