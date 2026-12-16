@@ -77,3 +77,47 @@ export function CaseCarouselCard({
     </Link>
   );
 }
+
+type CaseCarouselMoreCardProps = {
+  href: string;
+  isLoopCopy?: boolean;
+};
+
+// Closing card of the carousel loop that sends visitors to the full case board.
+export function CaseCarouselMoreCard({
+  href,
+  isLoopCopy = false,
+}: CaseCarouselMoreCardProps) {
+  return (
+    <Link
+      href={href}
+      draggable={false}
+      tabIndex={isLoopCopy ? -1 : undefined}
+      className="group flex h-full w-[82vw] max-w-[340px] shrink-0 select-none flex-col justify-between rounded-xl bg-[#0C1C36] p-6 text-white shadow-[0_16px_40px_rgba(12,28,54,0.18)] transition-shadow duration-300 hover:shadow-[0_24px_56px_rgba(12,28,54,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] sm:w-[340px] sm:p-7 lg:w-[380px] lg:max-w-none lg:p-8"
+    >
+      <div>
+        <span
+          aria-hidden="true"
+          className="block h-px w-12 bg-[#C8A96A]"
+        />
+        <p className="font-chosun mt-6 text-[26px] leading-[1.35] tracking-[-0.02em] lg:text-[30px]">
+          더 많은
+          <br />
+          수행 사례
+        </p>
+        <p className="mt-4 break-keep text-sm leading-6 text-white/75">
+          형사·민사·이혼·가사 사례를 분야별로 확인해 보세요.
+        </p>
+      </div>
+      <span className="mt-8 inline-flex items-center text-base font-semibold text-[#C8A96A]">
+        전체 사례 보기
+        <span
+          aria-hidden="true"
+          className="ml-2 transition-transform group-hover:translate-x-1"
+        >
+          →
+        </span>
+      </span>
+    </Link>
+  );
+}

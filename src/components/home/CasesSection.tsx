@@ -5,25 +5,20 @@ import type { CaseStudyCardItem } from "@/components/home/CaseStudyCard";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { homepageContent } from "@/data/homepage";
+import { buildCasesHref } from "@/lib/cases";
 
 type CasesSectionProps = {
   caseStudies: CaseStudyCardItem[];
 };
 
+const categoryLinks = [
+  { label: "형사 사례", category: "criminal" },
+  { label: "민사 사례", category: "civil" },
+  { label: "이혼·가사 사례", category: "family" },
+] as const;
+
 export function CasesSection({ caseStudies }: CasesSectionProps) {
   const { cases } = homepageContent;
-
-  const viewAllLink = (
-    <Link
-      href={cases.viewAllHref}
-      className="inline-flex items-center justify-center border border-[#C8A96A] bg-transparent px-5 py-2.5 text-sm font-semibold text-[#0C1C36] transition-colors hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A] sm:px-7 sm:py-3"
-    >
-      <span>{cases.viewAllLabel}</span>
-      <span aria-hidden="true" className="ml-3 text-[#8C6A2C] sm:ml-5">
-        →
-      </span>
-    </Link>
-  );
 
   return (
     <section id={cases.id} className="overflow-hidden bg-[#FAFBFC]">
@@ -43,17 +38,46 @@ export function CasesSection({ caseStudies }: CasesSectionProps) {
         </Container>
 
         {caseStudies.length > 0 ? (
-          <div className="mt-14">
-            <CaseCarousel caseStudies={caseStudies} trailing={viewAllLink} />
+          <div className="mt-10 lg:mt-12">
+            <CaseCarousel
+              caseStudies={caseStudies}
+              moreHref={cases.viewAllHref}
+            />
           </div>
-        ) : (
-          <Container className="mt-12 flex justify-center">
-            {viewAllLink}
-          </Container>
-        )}
+        ) : null}
 
-        <Container>
-          <p className="mt-6 text-center text-xs leading-5 text-zinc-500 sm:text-sm">
+        <Container className="mt-12 flex flex-col items-center text-center lg:mt-14">
+          <Link
+            href={cases.viewAllHref}
+            className="inline-flex w-full max-w-sm items-center justify-center bg-[#0C1C36] px-8 py-4 text-base font-semibold text-white shadow-[0_12px_28px_rgba(12,28,54,0.18)] transition-colors hover:bg-[#081428] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] sm:w-auto sm:min-w-80"
+          >
+            <span>{cases.viewAllLabel}</span>
+            <span aria-hidden="true" className="ml-3 text-[#C8A96A]">
+              →
+            </span>
+          </Link>
+
+          <nav aria-label="분야별 수행 사례" className="mt-6">
+            <ul className="flex flex-wrap items-center justify-center gap-x-1 gap-y-2 text-sm font-medium text-[#3A4A60]">
+              {categoryLinks.map((link, index) => (
+                <li key={link.category} className="flex items-center">
+                  {index > 0 ? (
+                    <span aria-hidden="true" className="mx-2 text-[#C8A96A]">
+                      ·
+                    </span>
+                  ) : null}
+                  <Link
+                    href={buildCasesHref({ category: link.category, page: 1 })}
+                    className="underline-offset-4 transition-colors hover:text-[#8C6A2C] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <p className="mt-8 text-xs leading-5 text-zinc-500 sm:text-sm">
             {cases.disclaimer}
           </p>
         </Container>

@@ -1,52 +1,60 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useRef,
   useState,
   type FocusEvent as ReactFocusEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
-  type ReactNode,
 } from "react";
 
-import { CaseCarouselCard } from "@/components/home/CaseCarouselCard";
+import {
+  CaseCarouselCard,
+  CaseCarouselMoreCard,
+} from "@/components/home/CaseCarouselCard";
 import type { CaseStudyCardItem } from "@/components/home/CaseStudyCard";
 
 type CaseCarouselProps = {
   caseStudies: CaseStudyCardItem[];
-  // Rendered at the right of the control row (e.g. "전체 사례 보기").
-  trailing?: ReactNode;
+  moreHref: string;
 };
 
 // Auto-scroll speed in px/s. One card passes in roughly 13-16 seconds.
 const desktopSpeed = 30;
 const mobileSpeed = 22;
 const resumeDelayAfterHoverMs = 500;
-const resumeDelayAfterTouchMs = 2000;
+const resumeDelayAfterSnapMs = 1000;
 const dragThresholdPx = 6;
+// A release counts as a flick above this speed (px/ms) ...
+const flickVelocity = 0.35;
+// ... or as a deliberate swipe past this share of one card.
+const swipeDistanceRatio = 0.18;
 
 /*
  * Slow, endless case carousel.
  * - Desktop: pauses while the mouse is over the cards or a card has keyboard
- *   focus, resumes 0.5s after the mouse leaves. Arrows move one card.
- * - Touch: pauses while a finger is on the cards; the cards follow a horizontal
- *   drag; resumes 2s after the finger is lifted. Vertical page scroll is untouched.
+ *   focus, resumes 0.5s after the mouse leaves. Arrows move to the next or
+ *   previous card, aligned to the left edge.
+ * - Touch: pauses while a finger is on the cards and follows a horizontal drag.
+ *   On release a flick or a short swipe snaps to the next card, otherwise back
+ *   to the nearest one; rolling resumes 1s after the card settles.
  * - A pause button stops it for good; reduced-motion users get no auto-scroll.
- * The first set of cards is the real content (server-rendered for SEO); the
- * second set only makes the loop seamless: hidden from assistive tech and
- * keyboard focus, but still clickable.
+ * Each loop holds the cases plus a closing "more cases" card. The first loop
+ * is the real content (server-rendered for SEO); the second only makes the
+ * loop seamless: hidden from assistive tech and keyboard focus, still clickable.
  */
-export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
+export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const firstSetRef = useRef<HTMLDivElement>(null);
   const secondSetRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
 
   const offsetRef = useRef(0);
   const velocityRef = useRef(0);
   const pendingShiftRef = useRef(0);
+  const snappingRef = useRef(false);
   const loopWidthRef = useRef(0);
   const stepRef = useRef(0);
 
@@ -65,28 +73,22 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
     startX: number;
     lastX: number;
     dragging: boolean;
+    samples: { x: number; t: number }[];
   } | null>(null);
   const suppressClickRef = useRef(false);
 
   const frameRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
   const ensureRunningRef = useRef<() => void>(() => {});
+  const applyTransformRef = useRef<() => void>(() => {});
+
+  const caseCount = caseStudies.length;
+  const slotCount = caseCount + 1; // cases + closing card
 
   const [userPaused, setUserPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-
-  const applyTransform = useCallback(() => {
-    const loopWidth = loopWidthRef.current;
-
-    if (loopWidth > 0) {
-      while (offsetRef.current > 0) offsetRef.current -= loopWidth;
-      while (offsetRef.current <= -loopWidth) offsetRef.current += loopWidth;
-    }
-
-    if (trackRef.current) {
-      trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
-    }
-  }, []);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeIndexRef = useRef(0);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -96,6 +98,39 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
     if (!viewport || !firstSet || !secondSet) {
       return;
     }
+
+    const applyTransform = () => {
+      const loopWidth = loopWidthRef.current;
+
+      if (loopWidth > 0) {
+        while (offsetRef.current > 0) offsetRef.current -= loopWidth;
+        while (offsetRef.current <= -loopWidth) offsetRef.current += loopWidth;
+      }
+
+      if (trackRef.current) {
+        trackRef.current.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
+      }
+
+      const step = stepRef.current;
+      if (step > 0) {
+        // Fractional slot at the left edge: 0..caseCount-1 are cases.
+        const position = -offsetRef.current / step;
+        const fill =
+          caseCount > 1 ? Math.min(1, position / (caseCount - 1)) : 1;
+        if (progressRef.current) {
+          // The class sets the CSS `scale` property, so override that same property.
+          progressRef.current.style.scale = `${Math.max(0, fill)} 1`;
+        }
+
+        const slot = Math.round(position) % slotCount;
+        const index = Math.min(slot, caseCount - 1);
+        if (index !== activeIndexRef.current) {
+          activeIndexRef.current = index;
+          setActiveIndex(index);
+        }
+      }
+    };
+    applyTransformRef.current = applyTransform;
 
     const tick = (now: number) => {
       frameRef.current = null;
@@ -110,6 +145,7 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
         hoverRef.current ||
         focusRef.current ||
         touchRef.current ||
+        snappingRef.current ||
         now < resumeAtRef.current;
       const targetSpeed = paused
         ? 0
@@ -127,12 +163,16 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
 
       const pending = pendingShiftRef.current;
       if (Math.abs(pending) > 0.5) {
-        const step = pending * Math.min(1, dt * 8);
+        const step = pending * Math.min(1, dt * 9);
         pendingShiftRef.current -= step;
         move += step;
-      } else {
+      } else if (pending !== 0 || snappingRef.current) {
         move += pending;
         pendingShiftRef.current = 0;
+        if (snappingRef.current) {
+          snappingRef.current = false;
+          resumeAtRef.current = now + resumeDelayAfterSnapMs;
+        }
       }
 
       if (move !== 0) {
@@ -208,11 +248,32 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
       frameRef.current = null;
     };
-  }, [applyTransform]);
+  }, [caseCount, slotCount]);
+
+  // Smoothly move so that the given slot sits at the left edge.
+  const snapToSlot = (slot: number) => {
+    const step = stepRef.current;
+    if (step <= 0) return;
+    pendingShiftRef.current = -slot * step - offsetRef.current;
+    snappingRef.current = true;
+    // Drop any leftover rolling speed so the card lands exactly aligned.
+    velocityRef.current = 0;
+    ensureRunningRef.current();
+  };
+
+  const currentPosition = () =>
+    stepRef.current > 0 ? -offsetRef.current / stepRef.current : 0;
 
   const shiftByCards = (direction: 1 | -1) => {
-    pendingShiftRef.current += -direction * stepRef.current;
-    ensureRunningRef.current();
+    if (stepRef.current <= 0) return;
+    // Count a snap still in progress, so repeated clicks keep advancing.
+    const position =
+      currentPosition() - pendingShiftRef.current / stepRef.current;
+    const target =
+      direction > 0
+        ? Math.floor(position + 0.02) + 1
+        : Math.ceil(position - 0.02) - 1;
+    snapToSlot(target);
   };
 
   const togglePaused = () => {
@@ -234,11 +295,16 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse") return;
     touchRef.current = true;
+    velocityRef.current = 0;
+    // A finger on the cards stops any snap in progress where it is.
+    pendingShiftRef.current = 0;
+    snappingRef.current = false;
     dragRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
       lastX: event.clientX,
       dragging: false,
+      samples: [{ x: event.clientX, t: event.timeStamp }],
     };
   };
 
@@ -256,19 +322,49 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
 
     if (drag.dragging) {
       offsetRef.current += event.clientX - drag.lastX;
-      applyTransform();
+      applyTransformRef.current();
     }
     drag.lastX = event.clientX;
+    drag.samples.push({ x: event.clientX, t: event.timeStamp });
+    if (drag.samples.length > 8) drag.samples.shift();
   };
 
   const endTouch = (event: ReactPointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
 
-    if (drag.dragging) suppressClickRef.current = true;
     dragRef.current = null;
     touchRef.current = false;
-    resumeAtRef.current = performance.now() + resumeDelayAfterTouchMs;
+
+    if (!drag.dragging) {
+      resumeAtRef.current = performance.now() + resumeDelayAfterSnapMs;
+      return;
+    }
+
+    suppressClickRef.current = true;
+
+    // Finger speed over roughly the last 100ms (px/ms, negative = to the left).
+    const recent = drag.samples.filter(
+      (sample) => event.timeStamp - sample.t <= 100,
+    );
+    const first = recent[0] ?? drag.samples[0];
+    const elapsed = event.timeStamp - first.t;
+    const velocity = elapsed > 0 ? (drag.lastX - first.x) / elapsed : 0;
+    const distance = drag.lastX - drag.startX;
+
+    const position = currentPosition();
+    let target = Math.round(position);
+    const isFlick = Math.abs(velocity) > flickVelocity;
+    const isSwipe = Math.abs(distance) > stepRef.current * swipeDistanceRatio;
+
+    if (isFlick || isSwipe) {
+      const towardNext = isFlick ? velocity < 0 : distance < 0;
+      target = towardNext
+        ? Math.floor(position) + 1
+        : Math.ceil(position) - 1;
+    }
+
+    snapToSlot(target);
   };
 
   const onClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
@@ -294,7 +390,7 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
       } else if (cardRect.right > viewportRect.right - 24) {
         offsetRef.current -= cardRect.right - (viewportRect.right - 24);
       }
-      applyTransform();
+      applyTransformRef.current();
     }
   };
 
@@ -306,36 +402,83 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
   };
 
   const controlClassName =
-    "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D3D9E2] bg-white text-[#0C1C36] transition-colors hover:border-[#C8A96A] hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]";
+    "h-12 w-12 items-center justify-center rounded-full bg-[#0C1C36] text-white shadow-[0_8px_20px_rgba(12,28,54,0.18)] transition-colors hover:bg-[#081428] hover:text-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]";
+
+  const renderSet = (isLoopCopy: boolean) => (
+    <>
+      {caseStudies.map((caseStudy) => (
+        <CaseCarouselCard
+          key={isLoopCopy ? `${caseStudy.slug}-loop` : caseStudy.slug}
+          caseStudy={caseStudy}
+          isLoopCopy={isLoopCopy}
+        />
+      ))}
+      <CaseCarouselMoreCard href={moreHref} isLoopCopy={isLoopCopy} />
+    </>
+  );
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label="수행 사례">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className={controlClassName}
-            onClick={() => shiftByCards(-1)}
-            aria-label="이전 사례"
+      <div
+        ref={viewportRef}
+        className="touch-pan-y overflow-hidden"
+        onPointerEnter={onPointerEnter}
+        onPointerLeave={onPointerLeave}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endTouch}
+        onPointerCancel={endTouch}
+        onClickCapture={onClickCapture}
+        onFocus={onFocus}
+        onBlur={onBlur}
+      >
+        <div
+          ref={trackRef}
+          className="flex w-max gap-4 px-6 py-6 will-change-transform lg:gap-6"
+        >
+          <div ref={firstSetRef} className="flex gap-4 lg:gap-6">
+            {renderSet(false)}
+          </div>
+          <div
+            ref={secondSetRef}
+            aria-hidden="true"
+            className="flex gap-4 lg:gap-6"
           >
-            <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M12.5 4.5 7 10l5.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            className={controlClassName}
-            onClick={() => shiftByCards(1)}
-            aria-label="다음 사례"
+            {renderSet(true)}
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-4 flex w-full max-w-6xl items-center justify-between gap-6 px-6">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
+          <p
+            className="shrink-0 font-semibold tabular-nums tracking-wide text-[#0C1C36]"
+            aria-label={`${caseCount}개 중 ${activeIndex + 1}번째 사례`}
           >
-            <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M7.5 4.5 13 10l-5.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
+            <span className="text-lg">
+              {String(activeIndex + 1).padStart(2, "0")}
+            </span>
+            <span className="mx-1.5 text-sm text-zinc-400">/</span>
+            <span className="text-sm text-zinc-500">
+              {String(caseCount).padStart(2, "0")}
+            </span>
+          </p>
+          <span
+            aria-hidden="true"
+            className="relative block h-[3px] w-full max-w-60 overflow-hidden rounded-full bg-[#DDE3EB] sm:max-w-80"
+          >
+            <span
+              ref={progressRef}
+              className="absolute inset-0 origin-left scale-x-0 bg-[#C8A96A]"
+            />
+          </span>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
           {reducedMotion ? null : (
             <button
               type="button"
-              className={controlClassName}
+              className={`${controlClassName} inline-flex`}
               onClick={togglePaused}
               aria-pressed={userPaused}
               aria-label={userPaused ? "자동 넘김 다시 시작" : "자동 넘김 멈춤"}
@@ -352,45 +495,26 @@ export function CaseCarousel({ caseStudies, trailing }: CaseCarouselProps) {
               )}
             </button>
           )}
-        </div>
-        {trailing}
-      </div>
-
-      <div
-        ref={viewportRef}
-        className="mt-8 touch-pan-y overflow-hidden"
-        onPointerEnter={onPointerEnter}
-        onPointerLeave={onPointerLeave}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endTouch}
-        onPointerCancel={endTouch}
-        onClickCapture={onClickCapture}
-        onFocus={onFocus}
-        onBlur={onBlur}
-      >
-        <div
-          ref={trackRef}
-          className="flex w-max gap-4 px-6 py-6 will-change-transform lg:gap-6"
-        >
-          <div ref={firstSetRef} className="flex gap-4 lg:gap-6">
-            {caseStudies.map((caseStudy) => (
-              <CaseCarouselCard key={caseStudy.slug} caseStudy={caseStudy} />
-            ))}
-          </div>
-          <div
-            ref={secondSetRef}
-            aria-hidden="true"
-            className="flex gap-4 lg:gap-6"
+          <button
+            type="button"
+            className={`${controlClassName} hidden lg:inline-flex`}
+            onClick={() => shiftByCards(-1)}
+            aria-label="이전 사례"
           >
-            {caseStudies.map((caseStudy) => (
-              <CaseCarouselCard
-                key={`${caseStudy.slug}-loop`}
-                caseStudy={caseStudy}
-                isLoopCopy
-              />
-            ))}
-          </div>
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M12.5 4.5 7 10l5.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className={`${controlClassName} hidden lg:inline-flex`}
+            onClick={() => shiftByCards(1)}
+            aria-label="다음 사례"
+          >
+            <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M7.5 4.5 13 10l-5.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
