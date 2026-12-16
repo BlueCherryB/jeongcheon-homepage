@@ -10,13 +10,13 @@ import type {
   CaseStudyListItem,
 } from "@/types/content/caseStudy";
 
-const featuredCaseStudyLimit = 5;
+const featuredCaseStudyLimit = 8;
 
 const featuredCategoryCounts: ReadonlyArray<
   Readonly<{ category: CaseStudyCategory; count: number }>
 > = [
-  { category: "criminal", count: 3 },
-  { category: "civil", count: 1 },
+  { category: "criminal", count: 5 },
+  { category: "civil", count: 2 },
   { category: "family", count: 1 },
 ];
 

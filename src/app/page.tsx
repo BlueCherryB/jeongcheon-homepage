@@ -13,9 +13,9 @@ export default async function Home() {
   return (
     <main className="flex flex-1 flex-col bg-white text-zinc-950">
       <HeroSection />
+      <CasesSection caseStudies={caseStudies} />
       <AttorneySection />
       <PracticeSection />
-      <CasesSection caseStudies={caseStudies} />
       <ConsultationSection />
     </main>
   );
