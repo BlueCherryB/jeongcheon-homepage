@@ -78,7 +78,7 @@ export function CaseCarousel({ caseStudies, boardLabel }: CaseCarouselProps) {
     <Link
       href={buildCasesHref({ category: "all", page: 1 })}
       className={[
-        "group items-center justify-center bg-[#0C1C36] font-semibold text-white shadow-[0_12px_28px_rgba(12,28,54,0.18)] transition-[background-color,transform] duration-200 hover:bg-[#081428] active:scale-[0.98] active:bg-[#081428] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]",
+        "group items-center justify-center rounded-lg bg-[#0C1C36] font-semibold text-white shadow-[0_12px_28px_rgba(12,28,54,0.18)] transition-[background-color,transform] duration-200 hover:bg-[#081428] active:scale-[0.98] active:bg-[#081428] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]",
         className,
       ].join(" ")}
     >
@@ -104,7 +104,7 @@ export function CaseCarousel({ caseStudies, boardLabel }: CaseCarouselProps) {
                 aria-pressed={isActive}
                 onClick={() => setActiveTab(tab)}
                 className={[
-                  "h-11 border text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A] lg:h-12 lg:min-w-24 lg:px-6",
+                  "h-11 rounded-lg border text-[15px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A] lg:h-12 lg:min-w-24 lg:px-6",
                   isActive
                     ? "border-[#0C1C36] bg-[#0C1C36] text-white"
                     : "border-[#D3D9E2] bg-white text-[#0C1C36] hover:border-[#0C1C36] active:bg-[#F1F4F8]",
