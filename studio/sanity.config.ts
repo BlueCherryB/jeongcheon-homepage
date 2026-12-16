@@ -17,25 +17,25 @@ const studioTextOverrides = defineLocaleResourceBundle({
 const caseStudyCategoryTemplates = [
   {
     id: 'caseStudy-criminal',
-    title: '형사 수행사례',
+    title: '형사 업무사례',
     schemaType: 'caseStudy',
     value: {category: 'criminal'},
   },
   {
     id: 'caseStudy-civil',
-    title: '민사 수행사례',
+    title: '민사 업무사례',
     schemaType: 'caseStudy',
     value: {category: 'civil'},
   },
   {
     id: 'caseStudy-family',
-    title: '가사 수행사례',
+    title: '가사 업무사례',
     schemaType: 'caseStudy',
     value: {category: 'family'},
   },
   {
     id: 'caseStudy-advisory',
-    title: '기타 수행사례',
+    title: '기타 업무사례',
     schemaType: 'caseStudy',
     value: {category: 'advisory'},
   },

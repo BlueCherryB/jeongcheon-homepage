@@ -60,7 +60,7 @@ function createImage(overrides = {}) {
       ref: assetRef,
       type: "reference",
     },
-    alt: "수행사례 대표 이미지",
+    alt: "업무사례 대표 이미지",
     ...overrides,
   };
 }

@@ -49,7 +49,7 @@ export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
                 href="/cases"
                 className="hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
               >
-                수행 사례
+                업무 사례
               </Link>
             </li>
             <li aria-hidden="true" className="hidden text-[#8C6A2C] sm:block">
