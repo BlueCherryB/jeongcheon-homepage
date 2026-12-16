@@ -29,6 +29,8 @@ const resumeDelayAfterSnapMs = 1000;
 const dragThresholdPx = 10;
 // After a drag, ignore a click only if it arrives within this window.
 const dragClickGuardMs = 350;
+// A touch released within this time without dragging counts as a tap.
+const tapMaxDurationMs = 700;
 // A release counts as a flick above this speed (px/ms) ...
 const flickVelocity = 0.35;
 // ... or as a deliberate swipe past this share of one card.
@@ -77,8 +79,12 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
     lastX: number;
     dragging: boolean;
     samples: { x: number; t: number }[];
+    startTime: number;
+    link: HTMLAnchorElement | null;
   } | null>(null);
   const suppressClickUntilRef = useRef(0);
+  // Set when a tap already opened a card, to drop the browser's own click.
+  const tapHandledUntilRef = useRef(0);
 
   const frameRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
@@ -304,12 +310,17 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
     // A finger on the cards stops any snap in progress where it is.
     pendingShiftRef.current = 0;
     snappingRef.current = false;
+    const link = (event.target as Element).closest("a");
+    // Show the press right away, before the browser decides it is a click.
+    if (link) link.dataset.pressed = "true";
     dragRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
       lastX: event.clientX,
       dragging: false,
       samples: [{ x: event.clientX, t: event.timeStamp }],
+      startTime: event.timeStamp,
+      link,
     };
   };
 
@@ -322,6 +333,7 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
       Math.abs(event.clientX - drag.startX) > dragThresholdPx
     ) {
       drag.dragging = true;
+      if (drag.link) delete drag.link.dataset.pressed;
       event.currentTarget.setPointerCapture(event.pointerId);
     }
 
@@ -334,15 +346,30 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
     if (drag.samples.length > 8) drag.samples.shift();
   };
 
-  const endTouch = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const endTouch = (
+    event: ReactPointerEvent<HTMLDivElement>,
+    cancelled: boolean,
+  ) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
 
     dragRef.current = null;
     touchRef.current = false;
+    if (drag.link) delete drag.link.dataset.pressed;
 
     if (!drag.dragging) {
       resumeAtRef.current = performance.now() + resumeDelayAfterSnapMs;
+
+      // A quick tap on a card: open it now instead of waiting for the
+      // browser's click, which some mobile browsers drop right after a swipe.
+      if (
+        !cancelled &&
+        drag.link &&
+        event.timeStamp - drag.startTime <= tapMaxDurationMs
+      ) {
+        tapHandledUntilRef.current = performance.now() + 800;
+        drag.link.click();
+      }
       return;
     }
 
@@ -373,11 +400,19 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
   };
 
   const onClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
-    if (performance.now() < suppressClickUntilRef.current) {
+    // Our own link.click() from a tap is untrusted: always let it through.
+    if (!event.nativeEvent.isTrusted) return;
+
+    const now = performance.now();
+    if (
+      now < suppressClickUntilRef.current ||
+      now < tapHandledUntilRef.current
+    ) {
       event.preventDefault();
       event.stopPropagation();
     }
     suppressClickUntilRef.current = 0;
+    tapHandledUntilRef.current = 0;
   };
 
   const onFocus = (event: ReactFocusEvent<HTMLDivElement>) => {
@@ -431,8 +466,8 @@ export function CaseCarousel({ caseStudies, moreHref }: CaseCarouselProps) {
         onPointerLeave={onPointerLeave}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={endTouch}
-        onPointerCancel={endTouch}
+        onPointerUp={(event) => endTouch(event, false)}
+        onPointerCancel={(event) => endTouch(event, true)}
         onClickCapture={onClickCapture}
         onFocus={onFocus}
         onBlur={onBlur}

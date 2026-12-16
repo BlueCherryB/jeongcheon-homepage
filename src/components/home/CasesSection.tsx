@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { CaseCarousel } from "@/components/home/CaseCarousel";
+import { LinkActionLabel } from "@/components/home/LinkActionLabel";
 import type { CaseStudyCardItem } from "@/components/home/CaseStudyCard";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -49,12 +50,9 @@ export function CasesSection({ caseStudies }: CasesSectionProps) {
         <Container className="mt-12 flex flex-col items-center text-center lg:mt-14">
           <Link
             href={cases.viewAllHref}
-            className="inline-flex w-full max-w-sm items-center justify-center bg-[#0C1C36] px-8 py-4 text-base font-semibold text-white shadow-[0_12px_28px_rgba(12,28,54,0.18)] transition-colors hover:bg-[#081428] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] sm:w-auto sm:min-w-80"
+            className="group inline-flex w-full max-w-sm items-center justify-center bg-[#0C1C36] px-8 py-4 text-base font-semibold text-white shadow-[0_12px_28px_rgba(12,28,54,0.18)] transition-[background-color,transform] duration-200 hover:bg-[#081428] active:scale-[0.98] active:bg-[#081428] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] sm:w-auto sm:min-w-80"
           >
-            <span>{cases.viewAllLabel}</span>
-            <span aria-hidden="true" className="ml-3 text-[#C8A96A]">
-              →
-            </span>
+            <LinkActionLabel label={cases.viewAllLabel} />
           </Link>
 
           <nav aria-label="분야별 수행 사례" className="mt-6">
