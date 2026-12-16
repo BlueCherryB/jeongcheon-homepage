@@ -5,8 +5,16 @@ now uses R2 for page/data cache, a Durable Object queue for time-based
 revalidation, and D1 for the existing Sanity webhook's path/tag invalidation.
 Binding names are fixed by the adapter; resource names are project-specific.
 Cache interception serves cached pages without loading the Next page renderer.
-No optional regional Cache API layer is enabled, so no additional cache-purge
-service is required for that layer.
+
+Since 2026-12-16 the R2 incremental cache is wrapped with
+`withRegionalCache(..., { mode: "long-lived" })`. The Cache API in the visitor's
+Cloudflare data center keeps a copy so cache hits skip the R2 round trip. R2
+stays the source of truth. On Next 16 the defaults keep the D1 tag check on
+every hit (`bypassTagCacheOnCacheHit: false`) and refresh the regional copy from
+R2 in the background, so Sanity webhook invalidation works as before and no
+cache-purge service is required. Enabling automatic cache purge and bypassing
+the tag check on hits is a possible next step (needs a Cloudflare API token with
+Cache Purge permission and the zone ID).
 
 ## One-time remote setup
 
@@ -84,6 +92,14 @@ warning concerns image optimization and is outside this cache change.
 - The initial Turbopack build returned 500 for `/` with a server mapper
   `ChunkLoadError`. This also occurred in production; it was not merely a local
   Windows preview limitation.
+
+## Measurements, 2026-12-16
+
+Measured from a US East (IAD) client, server time = TTFB minus TLS, median of 10.
+Before the regional cache, production cache HITs took about 0.55-0.8 s, while
+static assets took 0.1-0.4 s. Branch preview URLs (`<branch>-jeongcheon-homepage...`)
+always answered `x-nextjs-cache: MISS`: they did not use the persistent cache,
+so they cannot be used to measure cache changes. Measure on production instead.
 
 ## Emergency recovery, 2026-10-05
 
