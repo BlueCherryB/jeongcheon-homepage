@@ -39,7 +39,6 @@ export type AttorneyIntroduction = {
 export type AttorneyProfile = {
   name: string;
   role: string;
-  licenseSummary: string;
   heroStatement: string;
   imageSrc: string;
   imageAlt: string;
@@ -58,7 +57,6 @@ export type AttorneyProfile = {
 export const attorneyProfile: AttorneyProfile = {
   name: "김찬협 변호사",
   role: "대표 변호사",
-  licenseSummary: "변호사 · 세무사 · 변리사",
   heroStatement: "사건은 숫자가 아니라\n한 사람의 삶입니다.",
   imageSrc: "/images/attorney/profile-kim-chan-hyeop.webp",
   imageAlt: "법률사무소 정천 김찬협 변호사",
@@ -66,7 +64,7 @@ export const attorneyProfile: AttorneyProfile = {
   certificates: [
     {
       id: "criminal-specialist",
-      title: "형사법 전문분야 등록",
+      title: "형사법 전문",
       issuer: "대한변호사협회",
       year: "2020",
       imageSrc: "/images/attorney/certificate-criminal-specialist.webp",
@@ -76,7 +74,7 @@ export const attorneyProfile: AttorneyProfile = {
     },
     {
       id: "civil-specialist",
-      title: "민사법 전문분야 등록",
+      title: "민사법 전문",
       issuer: "대한변호사협회",
       year: "2021",
       imageSrc: "/images/attorney/certificate-civil-specialist.webp",
@@ -96,7 +94,7 @@ export const attorneyProfile: AttorneyProfile = {
     },
     {
       id: "patent-attorney",
-      title: "변리사 등록",
+      title: "변리사 자격",
       issuer: "대한변리사회",
       year: "2024",
       imageSrc: "/images/attorney/certificate-patent-attorney.webp",

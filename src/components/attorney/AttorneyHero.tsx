@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { AttorneyCertificates } from "@/components/attorney/AttorneyCertificates";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import type { AttorneyProfile, AttorneyTimelineItem } from "@/data/attorney";
 
@@ -67,28 +66,20 @@ export function AttorneyHero({ attorney }: AttorneyHeroProps) {
                 <h1 className="font-chosun mt-1.5 text-[30px] font-normal leading-tight tracking-[-0.02em] text-[#0C1C36] sm:text-[38px]">
                   {attorney.name}
                 </h1>
-                <p className="mt-2 text-[15px] font-medium text-[#3A4A60]">
-                  {attorney.licenseSummary}
-                </p>
               </div>
             </div>
 
-            <p className="font-chosun mt-7 whitespace-pre-line text-[22px] font-normal leading-[1.45] tracking-[-0.02em] text-[#0C1C36] lg:mt-5">
-              {attorney.heroStatement}
-            </p>
-
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <Button href="/#consultation" className="h-12 justify-center px-4">
-                상담 문의하기
-              </Button>
-              <Button
-                href="/cases"
-                variant="secondary"
-                className="h-12 justify-center px-4"
+            <blockquote className="relative mt-7 pl-9 lg:mt-6">
+              <span
+                aria-hidden="true"
+                className="font-chosun absolute -top-3 left-0 text-[56px] leading-none text-[#C8A96A]"
               >
-                업무 사례 보기
-              </Button>
-            </div>
+                &ldquo;
+              </span>
+              <p className="font-chosun whitespace-pre-line text-[22px] font-normal leading-[1.5] tracking-[-0.02em] text-[#0C1C36]">
+                {attorney.heroStatement}
+              </p>
+            </blockquote>
           </div>
 
           <div>
