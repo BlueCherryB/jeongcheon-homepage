@@ -50,3 +50,8 @@ body {
     opacity: 1;
   }
 }
+
+/* Keep the page from scrolling behind an open modal dialog (certificate viewer). */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

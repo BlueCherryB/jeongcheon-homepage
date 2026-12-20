@@ -1,10 +1,15 @@
-export type AttorneyCredential = {
+// A certificate shown as an image on the attorney page. Registration numbers
+// and birthdates are masked in the image files themselves.
+export type AttorneyCertificate = {
   id: string;
-  label: string;
-  iconSrc: string;
-  year?: string;
-  note?: string;
-  description?: string;
+  // Name of the credential, used for the caption and structured data.
+  title: string;
+  issuer: string;
+  year: string;
+  imageSrc: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
 };
 
 export type AttorneyTimelineItem = {
@@ -35,15 +40,13 @@ export type AttorneyProfile = {
   name: string;
   role: string;
   heroStatement: string;
-  heroDescription: string;
   imageSrc: string;
   imageAlt: string;
   specialties: string[];
-  credentials: AttorneyCredential[];
+  certificates: AttorneyCertificate[];
   greetingTitle: string;
   greetingParagraphs: string[];
   education: AttorneyTimelineItem[];
-  qualifications: AttorneyTimelineItem[];
   careers: AttorneyTimelineItem[];
   introduction: AttorneyIntroduction;
   representativeCaseSlugs: string[];
@@ -55,47 +58,69 @@ export const attorneyProfile: AttorneyProfile = {
   name: "김찬협 변호사",
   role: "대표 변호사",
   heroStatement: "사건은 숫자가 아니라\n한 사람의 삶입니다.",
-  heroDescription:
-    "법적 분쟁은 초기 대응이 결과를 크게 좌우합니다. 사실관계를 면밀히 분석하고, 의뢰인이 이해할 수 있는 언어로 절차와 대응 방향을 설명드립니다.",
-  imageSrc: "/images/attorney-kim-chan-hyeop-transparent4.png",
+  imageSrc: "/images/attorney/profile-kim-chan-hyeop.webp",
   imageAlt: "법률사무소 정천 김찬협 변호사",
   specialties: ["형사", "민사", "이혼·가사"],
-  credentials: [
+  certificates: [
     {
-      id: "attorney",
-      label: "변호사",
-      iconSrc: "/icons/credential-attorney.svg",
+      id: "bar-exam",
+      title: "변호사 자격",
+      issuer: "법무부",
       year: "2016",
+      imageSrc: "/images/attorney/certificate-bar-exam.webp",
+      imageAlt: "김찬협 변호사 법무부 제5회 변호사시험 합격증명서(2016)",
+      imageWidth: 741,
+      imageHeight: 1047,
     },
     {
       id: "tax-accountant",
-      label: "세무사",
-      iconSrc: "/icons/credential-tax.svg",
+      title: "세무사 자격",
+      issuer: "기획재정부",
       year: "2020",
+      imageSrc: "/images/attorney/certificate-tax-accountant.webp",
+      imageAlt: "김찬협 변호사 기획재정부장관 발급 세무사자격증(2020)",
+      imageWidth: 737,
+      imageHeight: 1045,
     },
     {
       id: "patent-attorney",
-      label: "변리사",
-      iconSrc: "/icons/credential-patent.svg",
+      title: "변리사 자격",
+      issuer: "대한변리사회",
       year: "2024",
+      imageSrc: "/images/attorney/certificate-patent-attorney.webp",
+      imageAlt: "김찬협 변호사 대한변리사회 변리사등록증(2024)",
+      imageWidth: 740,
+      imageHeight: 1050,
     },
     {
       id: "rehabilitation-counselor",
-      label: "회생상담사",
-      iconSrc: "/icons/credential-recovery.svg",
+      title: "회생상담사 자격",
+      issuer: "한국준법통제원",
       year: "2025",
+      imageSrc: "/images/attorney/certificate-rehabilitation-counselor.webp",
+      imageAlt: "김찬협 변호사 한국준법통제원 회생상담사 자격인증서(2025)",
+      imageWidth: 741,
+      imageHeight: 1047,
     },
     {
       id: "criminal-specialist",
-      label: "형사전문",
-      iconSrc: "/icons/credential-criminal.svg",
-      note: "대한변협 등록",
+      title: "형사법 전문",
+      issuer: "대한변호사협회",
+      year: "2020",
+      imageSrc: "/images/attorney/certificate-criminal-specialist.webp",
+      imageAlt: "김찬협 변호사 대한변호사협회 형사법 전문분야 등록증서(2020)",
+      imageWidth: 736,
+      imageHeight: 1047,
     },
     {
       id: "civil-specialist",
-      label: "민사전문",
-      iconSrc: "/icons/credential-civil.svg",
-      note: "대한변협 등록",
+      title: "민사법 전문",
+      issuer: "대한변호사협회",
+      year: "2021",
+      imageSrc: "/images/attorney/certificate-civil-specialist.webp",
+      imageAlt: "김찬협 변호사 대한변호사협회 민사법 전문분야 등록증서(2021)",
+      imageWidth: 741,
+      imageHeight: 1045,
     },
   ],
   greetingTitle: "인사말",
@@ -117,18 +142,6 @@ export const attorneyProfile: AttorneyProfile = {
     {
       label: "고려대학교 법무대학원 졸업",
       period: "의료법학과, 수석",
-    },
-  ],
-  qualifications: [
-    {
-      label: "변호사(2016) / 세무사(2020) / 변리사(2024) / 회생상담사(2025) 취득",
-      highlight: false,
-    },
-    {
-      label: "대한변호사협회 등록 형사 전문 변호사",
-    },
-    {
-      label: "대한변호사협회 등록 민사 전문 변호사",
     },
   ],
   careers: [
