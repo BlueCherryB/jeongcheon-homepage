@@ -30,6 +30,8 @@ const resumeDelayAfterHoverMs = 500;
 const resumeDelayAfterSnapMs = 1000;
 // Touch taps wobble a few pixels; only larger moves count as a drag.
 const dragThresholdPx = 10;
+// A mouse is steadier, so a smaller move already counts as a drag.
+const mouseDragThresholdPx = 5;
 // After a drag, ignore a click only if it arrives within this window.
 const dragClickGuardMs = 350;
 // A touch released within this time without dragging counts as a tap.
@@ -44,7 +46,8 @@ const swipeDistanceRatio = 0.18;
  * - Desktop: pauses while the mouse is over the cards or a card has keyboard
  *   focus, resumes 0.5s after the mouse leaves. Arrows move to the next or
  *   previous card, aligned to the left edge.
- * - Touch: pauses while a finger is on the cards and follows a horizontal drag.
+ * - Mouse (desktop) and touch: the cards follow a horizontal drag.
+ * - Touch: pauses while a finger is on the cards.
  *   On release a flick or a short swipe snaps to the next card, otherwise back
  *   to the nearest one; rolling resumes 1s after the card settles.
  * - A pause button stops it for good; reduced-motion users get no auto-scroll.
@@ -89,6 +92,7 @@ export function CaseCarouselTrack({
     samples: { x: number; t: number }[];
     startTime: number;
     link: HTMLAnchorElement | null;
+    isMouse: boolean;
   } | null>(null);
   const suppressClickUntilRef = useRef(0);
   // Set when a tap already opened a card, to drop the browser's own click.
@@ -309,7 +313,9 @@ export function CaseCarouselTrack({
   };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse") return;
+    const isMouse = event.pointerType === "mouse";
+    // Mouse: left button only, so right-click menus and middle-click still work.
+    if (isMouse && event.button !== 0) return;
     touchRef.current = true;
     velocityRef.current = 0;
     // A new touch is a fresh gesture: never carry over a drag's click guard.
@@ -328,6 +334,7 @@ export function CaseCarouselTrack({
       samples: [{ x: event.clientX, t: event.timeStamp }],
       startTime: event.timeStamp,
       link,
+      isMouse,
     };
   };
 
@@ -335,13 +342,12 @@ export function CaseCarouselTrack({
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
 
-    if (
-      !drag.dragging &&
-      Math.abs(event.clientX - drag.startX) > dragThresholdPx
-    ) {
+    const threshold = drag.isMouse ? mouseDragThresholdPx : dragThresholdPx;
+    if (!drag.dragging && Math.abs(event.clientX - drag.startX) > threshold) {
       drag.dragging = true;
       if (drag.link) delete drag.link.dataset.pressed;
       event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.dataset.dragging = "true";
     }
 
     if (drag.dragging) {
@@ -363,14 +369,17 @@ export function CaseCarouselTrack({
     dragRef.current = null;
     touchRef.current = false;
     if (drag.link) delete drag.link.dataset.pressed;
+    delete event.currentTarget.dataset.dragging;
 
     if (!drag.dragging) {
       resumeAtRef.current = performance.now() + resumeDelayAfterSnapMs;
 
       // A quick tap on a card: open it now instead of waiting for the
       // browser's click, which some mobile browsers drop right after a swipe.
+      // A mouse click arrives reliably on its own, so only touch needs this.
       if (
         !cancelled &&
+        !drag.isMouse &&
         drag.link &&
         event.timeStamp - drag.startTime <= tapMaxDurationMs
       ) {
@@ -468,7 +477,7 @@ export function CaseCarouselTrack({
     <div>
       <div
         ref={viewportRef}
-        className="touch-pan-y overflow-hidden"
+        className="touch-pan-y overflow-hidden lg:cursor-grab lg:[&_a]:cursor-grab lg:data-[dragging=true]:cursor-grabbing lg:data-[dragging=true]:[&_a]:cursor-grabbing"
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
         onPointerDown={onPointerDown}
