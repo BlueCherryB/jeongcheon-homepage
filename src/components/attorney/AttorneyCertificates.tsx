@@ -14,7 +14,7 @@ const navButtonClassName =
   "flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-xl text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]";
 
 // Certificate thumbnails with captions. A swipeable strip on mobile and a row
-// of five from sm. Clicking a thumbnail opens it large in a native <dialog>
+// of six on desktop (three per row on tablets). Clicking a thumbnail opens it large in a native <dialog>
 // (Esc, the close button or a click on the backdrop closes it).
 export function AttorneyCertificates({
   certificates,
@@ -44,7 +44,7 @@ export function AttorneyCertificates({
       <ul
         role="list"
         aria-label="자격·등록 증서"
-        className="-mx-6 mt-5 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pt-1 pb-3 sm:mx-0 sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
+        className="-mx-6 mt-5 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pt-1 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 lg:grid-cols-6 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
       >
         {certificates.map((certificate, index) => (
           <li
@@ -64,7 +64,7 @@ export function AttorneyCertificates({
                   alt={certificate.imageAlt}
                   width={certificate.imageWidth}
                   height={certificate.imageHeight}
-                  sizes="(min-width: 1024px) 140px, (min-width: 640px) 18vw, 40vw"
+                  sizes="(min-width: 1024px) 120px, (min-width: 640px) 30vw, 40vw"
                   className="h-auto w-full"
                 />
               </button>
@@ -72,8 +72,10 @@ export function AttorneyCertificates({
                 <span className="block break-keep text-sm font-semibold leading-snug text-[#0C1C36]">
                   {certificate.title}
                 </span>
-                <span className="mt-0.5 block text-xs text-[#3A4A60]">
-                  {certificate.issuer} · {certificate.year}
+                <span className="mt-0.5 block text-xs leading-5 text-[#3A4A60]">
+                  {certificate.issuer}
+                  <br />
+                  {certificate.year}
                 </span>
               </figcaption>
             </figure>

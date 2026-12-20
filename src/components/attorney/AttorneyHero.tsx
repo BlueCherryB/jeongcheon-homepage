@@ -69,14 +69,14 @@ export function AttorneyHero({ attorney }: AttorneyHeroProps) {
               </div>
             </div>
 
-            <blockquote className="relative mt-7 pl-9 lg:mt-6">
-              <span
-                aria-hidden="true"
-                className="font-chosun absolute -top-3 left-0 text-[56px] leading-none text-[#C8A96A]"
-              >
-                &ldquo;
-              </span>
-              <p className="font-chosun whitespace-pre-line text-[22px] font-normal leading-[1.5] tracking-[-0.02em] text-[#0C1C36]">
+            <blockquote className="mt-7 lg:mt-6">
+              <p className="font-chosun relative whitespace-pre-line pl-[0.8em] text-[22px] font-normal leading-[1.5] tracking-[-0.02em] text-[#0C1C36]">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-[0.05em] text-[1.5em] leading-none text-[#C8A96A]"
+                >
+                  &ldquo;
+                </span>
                 {attorney.heroStatement}
               </p>
             </blockquote>

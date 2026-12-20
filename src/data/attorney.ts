@@ -63,6 +63,16 @@ export const attorneyProfile: AttorneyProfile = {
   specialties: ["형사", "민사", "이혼·가사"],
   certificates: [
     {
+      id: "bar-exam",
+      title: "변호사 자격",
+      issuer: "법무부",
+      year: "2016",
+      imageSrc: "/images/attorney/certificate-bar-exam.webp",
+      imageAlt: "김찬협 변호사 법무부 제5회 변호사시험 합격증명서(2016)",
+      imageWidth: 741,
+      imageHeight: 1047,
+    },
+    {
       id: "criminal-specialist",
       title: "형사법 전문",
       issuer: "대한변호사협회",
