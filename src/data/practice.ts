@@ -37,12 +37,6 @@ export type PracticeArea = {
   ctaDescription: string;
 };
 
-export const criminalCertificateAssetPath =
-  "/images/kba-criminal-specialist-certificate.png";
-
-export const civilCertificateAssetPath =
-  "/images/kba-civil-specialist-certificate.png";
-
 export const practiceAreas: PracticeArea[] = [
   {
     slug: "criminal",

@@ -5,12 +5,9 @@ import { CaseStudyCard } from "@/components/home/CaseStudyCard";
 import { PracticeAreaIcon } from "@/components/practice/PracticeAreaIcon";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { attorneyProfile } from "@/data/attorney";
 import type { PracticeArea } from "@/data/practice";
-import {
-  civilCertificateAssetPath,
-  criminalCertificateAssetPath,
-  practiceAreas,
-} from "@/data/practice";
+import { practiceAreas } from "@/data/practice";
 import { buildCasesHref } from "@/lib/cases";
 import type { CaseStudyListItem } from "@/types/content/caseStudy";
 
@@ -36,40 +33,42 @@ function SectionTitle({
   );
 }
 
+// The certificate images are shared with the attorney page (src/data/attorney.ts).
 const certificateByPracticeSlug = {
   criminal: {
     heading: "대한변호사협회 '형사법' 전문분야 등록",
-    imageSrc: criminalCertificateAssetPath,
-    imageAlt: "김찬협 변호사 대한변호사협회 형사법 전문분야 등록증서",
+    certificateId: "criminal-specialist",
   },
   civil: {
     heading: "대한변호사협회 '민사법' 전문분야 등록",
-    imageSrc: civilCertificateAssetPath,
-    imageAlt: "김찬협 변호사 대한변호사협회 민사법 전문분야 등록증서",
+    certificateId: "civil-specialist",
   },
 } as const;
 
 function CertificateSection({ area }: { area: PracticeArea }) {
-  const certificate =
+  const entry =
     area.slug === "criminal" || area.slug === "civil"
       ? certificateByPracticeSlug[area.slug]
       : null;
+  const certificate = entry
+    ? attorneyProfile.certificates.find((item) => item.id === entry.certificateId)
+    : undefined;
 
-  if (!certificate) {
+  if (!entry || !certificate) {
     return null;
   }
 
   return (
     <div className="mx-auto mt-10 max-w-5xl border-t border-[#E3E8EF] pt-8 text-center">
       <h3 className="font-chosun text-[26px] font-normal tracking-[-0.02em] text-[#0C1C36]">
-        {certificate.heading}
+        {entry.heading}
       </h3>
       <div className="mx-auto mt-6 w-full max-w-[380px] overflow-hidden rounded-[12px] border border-[#E3E8EF] bg-white p-2 shadow-[0_14px_34px_rgba(12,28,54,0.08)] sm:max-w-[440px]">
         <Image
           src={certificate.imageSrc}
           alt={certificate.imageAlt}
-          width={744}
-          height={1039}
+          width={certificate.imageWidth}
+          height={certificate.imageHeight}
           className="h-auto w-full rounded-[8px] object-contain"
           sizes="(min-width: 640px) 440px, 100vw"
         />
