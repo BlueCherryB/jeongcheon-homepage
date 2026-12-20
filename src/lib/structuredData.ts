@@ -171,6 +171,16 @@ export function buildAttorneyPageStructuredData(): JsonLdObject {
           attorneyProfile.specialties.length > 0
             ? attorneyProfile.specialties
             : undefined,
+        hasCredential: attorneyProfile.certificates.map((certificate) => ({
+          "@type": "EducationalOccupationalCredential",
+          name: certificate.title,
+          dateCreated: certificate.year,
+          image: buildImageUrl(certificate.imageSrc),
+          recognizedBy: {
+            "@type": "Organization",
+            name: certificate.issuer,
+          },
+        })),
       },
       buildBreadcrumbStructuredData("/attorney", [
         { name: "\ud648", path: "/" },
