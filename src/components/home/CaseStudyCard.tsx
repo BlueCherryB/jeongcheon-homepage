@@ -30,6 +30,9 @@ export function CaseStudyCard({
   const isBoard = variant === "board";
   const showResult =
     caseStudy.category !== "advisory" && Boolean(caseStudy.result);
+  // On the board every row keeps the result column; a case without a result
+  // leaves it as blank space so the rows stay aligned.
+  const hasResultColumn = isBoard || showResult;
 
   return (
     <Link
@@ -43,7 +46,7 @@ export function CaseStudyCard({
       <article
         className={[
           "grid gap-6 lg:items-center lg:gap-8",
-          showResult
+          hasResultColumn
             ? isBoard
               ? "lg:grid-cols-[120px_minmax(0,1fr)_150px_168px]"
               : "lg:grid-cols-[120px_minmax(0,1fr)_150px_174px]"
@@ -65,7 +68,7 @@ export function CaseStudyCard({
         </div>
 
         <div className="min-w-0 lg:pr-4">
-          <h3 className="line-clamp-2 text-xl font-semibold leading-snug tracking-[-0.01em] text-[#0C1C36] transition-colors group-hover:text-[#8C6A2C]">
+          <h3 className="line-clamp-2 break-keep text-xl font-semibold leading-snug tracking-[-0.01em] text-[#0C1C36] transition-colors group-hover:text-[#8C6A2C]">
             {caseStudy.title}
           </h3>
           <p className="mt-3 line-clamp-3 text-sm leading-7 text-zinc-600 sm:line-clamp-2 sm:text-base">
@@ -86,6 +89,11 @@ export function CaseStudyCard({
               ) : null}
             </div>
           </div>
+        ) : hasResultColumn ? (
+          <div
+            aria-hidden="true"
+            className="hidden lg:block lg:h-28 lg:border-l lg:border-[#E3E8EF]"
+          />
         ) : null}
 
         <div className="flex items-center justify-between gap-4 border-t border-[#E3E8EF] pt-5 text-sm font-medium text-[#0C1C36] lg:border-l lg:border-t-0 lg:py-4 lg:pl-8">

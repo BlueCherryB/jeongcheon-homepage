@@ -3,7 +3,6 @@ import type { CaseStudy } from "@/data/cases";
 import {
   caseStudyCategoryLabels,
   type CaseStudyCategory,
-  type CaseStudyDetail,
   type CaseStudyListItem,
 } from "@/types/content/caseStudy";
 
@@ -29,13 +28,6 @@ type PaginationInput = {
   page: number;
 };
 
-const caseCategoryValues: CaseStudyCategory[] = [
-  "criminal",
-  "civil",
-  "family",
-  "advisory",
-];
-
 export const caseCategoryFilters: CaseCategoryFilter[] = [
   { label: "전체", value: "all" },
   { label: caseStudyCategoryLabels.criminal, value: "criminal" },
@@ -43,26 +35,6 @@ export const caseCategoryFilters: CaseCategoryFilter[] = [
   { label: "가사", value: "family" },
   { label: caseStudyCategoryLabels.advisory, value: "advisory" },
 ];
-
-export function parseCaseCategory(value: unknown): CaseFilterValue {
-  if (typeof value !== "string") {
-    return "all";
-  }
-
-  return caseCategoryValues.includes(value as CaseStudyCategory)
-    ? (value as CaseStudyCategory)
-    : "all";
-}
-
-export function parsePage(value: unknown): number {
-  if (typeof value !== "string") {
-    return 1;
-  }
-
-  const page = Number.parseInt(value, 10);
-
-  return Number.isFinite(page) && page > 0 ? page : 1;
-}
 
 export function sortCasesLatestFirst<T extends CaseListItem>(caseStudies: T[]): T[] {
   return [...caseStudies].sort(
@@ -88,32 +60,41 @@ export function filterCases<T extends CaseListItem>(
   return caseStudies.filter((caseStudy) => caseStudy.categoryId === category);
 }
 
-export function getPaginationState(totalCount: number, requestedPage: number) {
-  const totalPages = Math.max(1, Math.ceil(totalCount / CASES_PER_PAGE));
-  const currentPage = Math.min(Math.max(requestedPage, 1), totalPages);
-
-  return {
-    currentPage,
-    totalPages,
-    startIndex: (currentPage - 1) * CASES_PER_PAGE,
-    endIndex: currentPage * CASES_PER_PAGE,
-  };
-}
+/**
+ * Public URL segment for each category list. "advisory" is shown as "기타"
+ * and also holds administrative cases, so its public path is the neutral
+ * "other" rather than the internal Sanity value.
+ */
+export const caseCategoryPathSegments = {
+  criminal: "criminal",
+  civil: "civil",
+  family: "family",
+  advisory: "other",
+} as const satisfies Record<CaseStudyCategory, string>;
 
 export function buildCasesHref({ category, page }: PaginationInput): string {
-  const searchParams = new URLSearchParams();
+  const basePath =
+    category === "all" ? "/cases" : `/cases/${caseCategoryPathSegments[category]}`;
 
-  if (category !== "all") {
-    searchParams.set("category", category);
+  return page > 1 ? `${basePath}/page/${page}` : basePath;
+}
+
+/**
+ * Parses the [page] route segment. Only canonical positive integers are
+ * accepted ("2", not "02" or "2.0"), so each list page has exactly one URL.
+ */
+export function parsePageSegment(value: string): number | null {
+  if (!/^[1-9]\d*$/.test(value)) {
+    return null;
   }
 
-  if (page > 1) {
-    searchParams.set("page", String(page));
-  }
+  const page = Number(value);
 
-  const query = searchParams.toString();
+  return Number.isSafeInteger(page) ? page : null;
+}
 
-  return query ? `/cases?${query}` : "/cases";
+export function getTotalPages(totalCount: number): number {
+  return Math.max(1, Math.ceil(totalCount / CASES_PER_PAGE));
 }
 
 export function getLatestCaseStudies(limit: number): CaseStudy[] {
@@ -156,35 +137,40 @@ export function getRelatedCaseStudies(caseStudy: CaseStudy): CaseStudy[] {
     .filter((relatedCase): relatedCase is CaseStudy => Boolean(relatedCase));
 }
 
-export function getRelatedCaseStudyListItems(
-  caseStudy: CaseStudyDetail,
+export type CaseStudyNeighbors = {
+  /** The case listed just before this one on the board (newer). */
+  previous?: CaseStudyListItem;
+  /** The case listed just after this one on the board (older). */
+  next?: CaseStudyListItem;
+  /** Other cases in the same category, nearest in board order first. */
+  sameCategory: CaseStudyListItem[];
+};
+
+export function getCaseStudyNeighbors(
+  slug: string,
   caseStudies: CaseStudyListItem[],
-  limit = 2,
-): CaseStudyListItem[] {
-  const seenSlugs = new Set<string>([caseStudy.slug]);
-  const casesBySlug = new Map(
-    caseStudies.map((relatedCase) => [relatedCase.slug, relatedCase]),
-  );
-  const relatedCases: CaseStudyListItem[] = [];
+  sameCategoryLimit = 3,
+): CaseStudyNeighbors {
+  const sortedCases = sortCasesLatestFirst(caseStudies);
+  const currentIndex = sortedCases.findIndex((caseStudy) => caseStudy.slug === slug);
 
-  for (const relatedSlug of caseStudy.relatedCaseSlugs) {
-    if (seenSlugs.has(relatedSlug)) {
-      continue;
-    }
-
-    const relatedCase = casesBySlug.get(relatedSlug);
-
-    if (!relatedCase) {
-      continue;
-    }
-
-    relatedCases.push(relatedCase);
-    seenSlugs.add(relatedSlug);
-
-    if (relatedCases.length >= limit) {
-      break;
-    }
+  if (currentIndex < 0) {
+    return { sameCategory: [] };
   }
 
-  return relatedCases;
+  const current = sortedCases[currentIndex];
+  // Walk the board from the current case outwards (older cases first, then
+  // wrapping around), so the suggestions change from page to page.
+  const rotatedCases = [
+    ...sortedCases.slice(currentIndex + 1),
+    ...sortedCases.slice(0, currentIndex),
+  ];
+
+  return {
+    previous: sortedCases[currentIndex - 1],
+    next: sortedCases[currentIndex + 1],
+    sameCategory: rotatedCases
+      .filter((caseStudy) => caseStudy.categoryId === current.categoryId)
+      .slice(0, sameCategoryLimit),
+  };
 }

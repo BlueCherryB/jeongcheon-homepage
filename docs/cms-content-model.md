@@ -20,7 +20,8 @@ Recommended fields:
 | `summary` | text | yes | Short summary for preview cards, board, metadata fallback. |
 | `result` | string | yes | Short visible result label, for example "무혐의" or "승소". |
 | `resultDetail` | string | yes | Supporting result detail. |
-| `mainImage` | image object | no initially | Should include asset, alt, optional caption, hotspot, crop. |
+| `mainImage` | image object | no initially | Should include asset, alt, optional caption, hotspot, crop. Shown large at the top of the detail page (usually a redacted judgment). |
+| `keyPoints` | array of strings | no | "핵심 요약": 2–4 short lines shown under the image. Falls back to `summary` when empty. |
 | `overview` | rich text | yes | Case overview section. |
 | `issues` | rich text | yes | Main legal issues. |
 | `response` | rich text | yes | Jeongcheon's response. Current local field is `strategy`. |
@@ -32,6 +33,12 @@ Recommended fields:
 | `publishedAt` | datetime | yes when visible | Public publication date. |
 | `featured` | boolean | no | Homepage or highlighted placement flag. |
 | `sortOrder` | number | no | Optional manual ordering for featured/curated lists. |
+
+Case list URLs (all static, revalidated by the Sanity webhook):
+
+- `/cases`, `/cases/page/<n>`
+- `/cases/criminal`, `/cases/civil`, `/cases/family`, `/cases/other` (Sanity `advisory`), each with `/page/<n>`
+- Old query URLs (`/cases?category=...&page=...`) redirect permanently in `next.config.ts`.
 
 Sanity system fields:
 

@@ -115,6 +115,7 @@ export function mapLocalCaseStudy(
     publishedAt: requireTrimmedString("publishedAt", caseStudy.publishedAt),
     displayDate: requireTrimmedString("displayDate", caseStudy.displayDate),
     featured: caseStudy.featured === true,
+    keyPoints: [],
     articleBody: [],
     useNumberedSectionHeadings: false,
     overview: mapPortableText(`${slug}-overview`, caseStudy.overview),
