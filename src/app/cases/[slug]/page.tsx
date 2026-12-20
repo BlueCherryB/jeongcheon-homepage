@@ -5,7 +5,7 @@ import { CaseDetailContent } from "@/components/cases/CaseDetailContent";
 import { CaseDetailHero } from "@/components/cases/CaseDetailHero";
 import { portableTextToPlainText } from "@/components/cases/PortableTextContent";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
-import { getRelatedCaseStudyListItems } from "@/lib/cases";
+import { getCaseStudyNeighbors } from "@/lib/cases";
 import {
   getCaseStudies,
   getCaseStudyBySlug,
@@ -109,7 +109,7 @@ export default async function CaseDetailPage({ params }: CaseDetailPageProps) {
   }
 
   const allCaseStudies = await getCaseStudies();
-  const relatedCases = getRelatedCaseStudyListItems(caseStudy, allCaseStudies);
+  const neighbors = getCaseStudyNeighbors(caseStudy.slug, allCaseStudies);
   const url = buildCaseStudyUrl(caseStudy.slug);
   const keywords = getCaseStudyKeywords(caseStudy);
   const simpleArticleBody = portableTextToPlainText(caseStudy.articleBody);
@@ -135,7 +135,7 @@ export default async function CaseDetailPage({ params }: CaseDetailPageProps) {
           })}
         />
         <CaseDetailHero caseStudy={caseStudy} />
-        <CaseDetailContent caseStudy={caseStudy} relatedCases={relatedCases} />
+        <CaseDetailContent caseStudy={caseStudy} neighbors={neighbors} />
       </main>
     </>
   );

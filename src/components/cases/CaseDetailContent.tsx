@@ -2,121 +2,90 @@ import Link from "next/link";
 
 import { CaseConsultationCta } from "@/components/cases/CaseConsultationCta";
 import { CaseDetailSection } from "@/components/cases/CaseDetailSection";
+import { CaseInfoPanel } from "@/components/cases/CaseInfoPanel";
+import { CaseJudgmentImage } from "@/components/cases/CaseJudgmentImage";
+import { CaseKeyPoints } from "@/components/cases/CaseKeyPoints";
+import { CaseNeighborNav } from "@/components/cases/CaseNeighborNav";
 import {
   PortableTextContent,
   portableTextToPlainText,
 } from "@/components/cases/PortableTextContent";
 import { Container } from "@/components/ui/Container";
+import { buildCasesHref, type CaseStudyNeighbors } from "@/lib/cases";
 import { getLegacyCaseStudySections } from "@/lib/content/caseStudyArticle";
-import type {
-  CaseStudyDetail,
-  CaseStudyListItem,
-} from "@/types/content/caseStudy";
+import type { CaseStudyDetail } from "@/types/content/caseStudy";
 
 type CaseDetailContentProps = {
   caseStudy: CaseStudyDetail;
-  relatedCases: CaseStudyListItem[];
+  neighbors: CaseStudyNeighbors;
 };
 
 export function CaseDetailContent({
   caseStudy,
-  relatedCases,
+  neighbors,
 }: CaseDetailContentProps) {
   const hasArticleBody = portableTextToPlainText(caseStudy.articleBody).length > 0;
   const legacySections = hasArticleBody ? [] : getLegacyCaseStudySections(caseStudy);
+  const categoryHref = buildCasesHref({ category: caseStudy.category, page: 1 });
 
   return (
-    <Container className="pt-6 pb-10 lg:py-20">
-      <div className="lg:rounded-[22px] lg:border lg:border-[#E3E8EF] lg:bg-white lg:px-12 lg:shadow-[0_18px_54px_rgba(12,28,54,0.05)]">
-        {hasArticleBody ? (
-          <div className="py-8 max-lg:[&_h3]:text-xl lg:py-12">
-            <PortableTextContent
-              value={caseStudy.articleBody}
-              variant="article"
-              tone="caseStudy"
-              useNumberedSectionHeadings={caseStudy.useNumberedSectionHeadings}
-            />
+    <Container className="pt-6 pb-10 lg:pt-12 lg:pb-20">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-10">
+        <div className="min-w-0 space-y-6 lg:space-y-8">
+          <CaseJudgmentImage caseStudy={caseStudy} />
+          <CaseKeyPoints keyPoints={caseStudy.keyPoints} />
+
+          <div className="lg:rounded-[22px] lg:border lg:border-[#E3E8EF] lg:bg-white lg:px-10 lg:shadow-[0_18px_54px_rgba(12,28,54,0.05)]">
+            {hasArticleBody ? (
+              <div className="py-8 max-lg:[&_h3]:text-xl lg:py-12">
+                <PortableTextContent
+                  value={caseStudy.articleBody}
+                  variant="article"
+                  tone="caseStudy"
+                  useNumberedSectionHeadings={caseStudy.useNumberedSectionHeadings}
+                />
+              </div>
+            ) : (
+              legacySections.map((section) => (
+                <CaseDetailSection
+                  key={section.title}
+                  number={section.number}
+                  title={section.title}
+                  icon={section.icon}
+                >
+                  <PortableTextContent
+                    value={section.value}
+                    variant={section.variant}
+                    tone="caseStudy"
+                  />
+                </CaseDetailSection>
+              ))
+            )}
           </div>
-        ) : (
-          legacySections.map((section) => (
-            <CaseDetailSection
-              key={section.title}
-              number={section.number}
-              title={section.title}
-              icon={section.icon}
-            >
-              <PortableTextContent
-                value={section.value}
-                variant={section.variant}
-                tone="caseStudy"
-              />
-            </CaseDetailSection>
-          ))
-        )}
+        </div>
+
+        <aside className="hidden lg:sticky lg:top-28 lg:block">
+          <CaseInfoPanel caseStudy={caseStudy} headingId="case-info-heading-desktop" />
+        </aside>
       </div>
 
-      {caseStudy.keywords.length > 0 ? (
-        <section className="mt-10 border-y border-[#E3E8EF] py-8">
-          <h2 className="text-sm font-semibold tracking-[0.08em] text-[#8C6A2C]">
-            관련 키워드
-          </h2>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {caseStudy.keywords.map((keyword) => (
-              <span
-                key={keyword}
-                className="rounded-full border border-[#E3E8EF] bg-[#FAFBFC] px-4 py-2 text-sm font-semibold text-[#0C1C36]"
-              >
-                {keyword}
-              </span>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <div className="mt-8 lg:hidden">
+        <CaseInfoPanel
+          caseStudy={caseStudy}
+          headingId="case-info-heading-mobile"
+          showConsultation={false}
+        />
+      </div>
 
-      {caseStudy.relatedPracticeIds.length > 0 ? (
-        <div className="mt-10 flex flex-wrap gap-2">
-          {caseStudy.relatedPracticeIds.map((practiceId) => (
-            <span
-              key={practiceId}
-              className="rounded-full border border-[#E3E8EF] bg-[#FAFBFC] px-4 py-2 text-sm font-medium text-[#0C1C36]/75"
-            >
-              {practiceId}
-            </span>
-          ))}
-        </div>
-      ) : null}
-
-      {relatedCases.length > 0 ? (
-        <section className="mt-12">
-          <h2 className="text-lg font-semibold text-[#0C1C36]">
-            관련 업무 사례
-          </h2>
-          <div className="mt-4 grid gap-3 md:grid-cols-2">
-            {relatedCases.map((relatedCase) => (
-              <Link
-                key={relatedCase.slug}
-                href={`/cases/${relatedCase.slug}`}
-                className="rounded-lg border border-[#E3E8EF] bg-white p-5 transition-colors hover:border-[#C8A96A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A]"
-              >
-                <p className="text-sm font-semibold text-[#8C6A2C]">
-                  {relatedCase.categoryLabel}
-                </p>
-                <p className="mt-2 font-semibold leading-6">
-                  {relatedCase.title}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <CaseNeighborNav neighbors={neighbors} categoryLabel={caseStudy.categoryLabel} />
 
       <div className="mt-10 flex justify-end">
         <Link
-          href="/cases"
-          aria-label="업무 사례 목록으로 이동"
+          href={categoryHref}
+          aria-label={`${caseStudy.categoryLabel} 업무 사례 목록으로 이동`}
           className="inline-flex items-center justify-center border border-[#C8A96A] bg-white px-6 py-3 text-sm font-semibold text-[#0C1C36] transition-colors hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A96A] max-sm:w-full"
         >
-          목록
+          {caseStudy.categoryLabel} 사례 목록
         </Link>
       </div>
 
