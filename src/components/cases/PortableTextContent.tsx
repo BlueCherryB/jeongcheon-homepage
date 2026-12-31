@@ -146,7 +146,7 @@ function ArticleBlock({
             <span className="flex h-[35px] shrink-0 items-center gap-3 tabular-nums lg:h-[41px]">
               <MobileCaseSectionNumber number={number} showOnDesktop />
             </span>
-            <span className="font-chosun min-w-0 break-words text-[26px] font-normal leading-[1.35] lg:text-[30px]">
+            <span className="font-chosun min-w-0 break-words break-keep text-balance text-[26px] font-normal leading-[1.35] lg:text-[30px]">
               {renderBlockText(withoutLeadingSectionNumber(block))}
             </span>
           </span>
@@ -154,11 +154,11 @@ function ArticleBlock({
       );
     }
 
-    return <h2 className={`${className} text-2xl font-semibold leading-snug ${headingColor(tone)}`}>{content}</h2>;
+    return <h2 className={`${className} text-2xl font-semibold leading-snug break-keep text-balance ${headingColor(tone)}`}>{content}</h2>;
   }
 
   if (style === "h3") {
-    return <h3 className={`${className} text-lg font-semibold leading-snug ${headingColor(tone)}`}>{content}</h3>;
+    return <h3 className={`${className} text-lg font-semibold leading-snug break-keep text-balance ${headingColor(tone)}`}>{content}</h3>;
   }
 
   return <p className={className}>{content}</p>;
@@ -195,11 +195,11 @@ function ParagraphBlock({
   }
 
   if (style === "h2") {
-    return <h2 className={`pt-5 ${tone === "caseStudy" ? "text-lg lg:text-2xl" : "text-2xl"} font-semibold leading-snug ${headingColor(tone)}`}>{content}</h2>;
+    return <h2 className={`pt-5 ${tone === "caseStudy" ? "text-lg lg:text-2xl" : "text-2xl"} font-semibold leading-snug break-keep text-balance ${headingColor(tone)}`}>{content}</h2>;
   }
 
   if (style === "h3") {
-    return <h3 className={`pt-3 ${tone === "caseStudy" ? "text-base lg:text-lg" : "text-lg"} font-semibold leading-snug ${headingColor(tone)}`}>{content}</h3>;
+    return <h3 className={`pt-3 ${tone === "caseStudy" ? "text-base lg:text-lg" : "text-lg"} font-semibold leading-snug break-keep text-balance ${headingColor(tone)}`}>{content}</h3>;
   }
 
   return <p>{content}</p>;

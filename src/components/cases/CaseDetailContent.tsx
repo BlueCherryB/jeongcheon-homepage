@@ -29,7 +29,7 @@ export function CaseDetailContent({
   const categoryHref = buildCasesHref({ category: caseStudy.category, page: 1 });
 
   return (
-    <Container className="pt-6 pb-10 lg:pt-12 lg:pb-20">
+    <Container size="article" className="pt-6 pb-10 lg:pt-12 lg:pb-20">
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-10">
         <div className="min-w-0 space-y-6 lg:space-y-8">
           <CaseJudgmentImage caseStudy={caseStudy} />

@@ -10,7 +10,7 @@ export default function CaseDetailLoading() {
         사례를 불러오는 중입니다.
       </p>
       <section className="border-b border-[#E3E8EF] bg-[#FAFBFC]">
-        <Container className="pt-10 pb-8 lg:py-14">
+        <Container size="article" className="pt-10 pb-8 lg:py-14">
           <div aria-hidden="true">
             <div className={`${bar} h-4 w-32`} />
             <div className={`${bar} mt-8 h-4 w-12`} />
@@ -23,7 +23,7 @@ export default function CaseDetailLoading() {
           </div>
         </Container>
       </section>
-      <Container className="py-12 lg:py-16">
+      <Container size="article" className="py-12 lg:py-16">
         <div aria-hidden="true" className="max-w-3xl">
           <div className={`${bar} h-6 w-40`} />
           <div className="mt-6 space-y-3">

@@ -18,7 +18,7 @@ export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
 
   return (
     <section className="border-b border-[#E3E8EF] bg-[#FAFBFC]">
-      <Container className="pt-10 pb-8 lg:pt-14 lg:pb-12">
+      <Container size="article" className="pt-10 pb-8 lg:pt-14 lg:pb-12">
         <nav aria-label="Breadcrumb" className="text-sm text-[#0C1C36]/70">
           <ol className="flex flex-wrap items-center gap-3">
             <li>
