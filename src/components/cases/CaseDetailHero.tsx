@@ -13,12 +13,8 @@ const linkClassName =
 
 export function CaseDetailHero({ caseStudy }: CaseDetailHeroProps) {
   const categoryHref = buildCasesHref({ category: caseStudy.category, page: 1 });
-  // With a judgment image, the result is shown in the band above the image,
-  // so the hero badge is only needed when there is no image.
   const showResult =
-    !caseStudy.image &&
-    caseStudy.category !== "advisory" &&
-    Boolean(caseStudy.result);
+    caseStudy.category !== "advisory" && Boolean(caseStudy.result);
 
   return (
     <section className="border-b border-[#E3E8EF] bg-[#FAFBFC]">
