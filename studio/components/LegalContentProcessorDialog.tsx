@@ -60,7 +60,7 @@ function ExportPreview({
 }) {
   return (
     <Card border padding={3} radius={2}>
-      <Stack space={3}>
+      <Stack gap={3}>
         <Flex align="center" justify="space-between" gap={3} wrap="wrap">
           <Text size={1} weight="semibold">
             {label}
@@ -102,7 +102,7 @@ const caseStudyFieldLabels: Record<CaseStudySection, string> = {
 
 function CaseStudySectionPreview({content}: {content: NormalizedCaseStudyContent}) {
   return (
-    <Stack space={2}>
+    <Stack gap={2}>
       {(Object.keys(caseStudyFieldLabels) as CaseStudySection[]).map((section) => {
         const blocks = content.sections[section]
 
@@ -112,7 +112,7 @@ function CaseStudySectionPreview({content}: {content: NormalizedCaseStudyContent
 
         return (
           <Card border key={section} padding={3} radius={2} tone="transparent">
-            <Stack space={2}>
+            <Stack gap={2}>
               <Text size={1} weight="semibold">
                 {caseStudyFieldLabels[section]}
               </Text>
@@ -125,7 +125,7 @@ function CaseStudySectionPreview({content}: {content: NormalizedCaseStudyContent
       })}
       {(content.result.result || content.result.resultDetail) && (
         <Card border padding={3} radius={2} tone="transparent">
-          <Stack space={2}>
+          <Stack gap={2}>
             <Text size={1} weight="semibold">
               결과 배지
             </Text>
@@ -148,7 +148,7 @@ function ContentPreview({
 
   return (
     <Card border padding={3} radius={2} tone="transparent">
-      <Stack space={3}>
+      <Stack gap={3}>
         <Text size={1} weight="semibold">
           Sanity에 적용될 내용
         </Text>
@@ -188,8 +188,8 @@ export function LegalContentProcessorDialog({
 
   return (
     <Box padding={4} style={{maxHeight: '72vh', overflowY: 'auto'}}>
-      <Stack space={5}>
-        <Stack space={2}>
+      <Stack gap={5}>
+        <Stack gap={2}>
           <Heading size={2}>원문 자동 정리 미리보기</Heading>
           <Text size={1} muted>
             아래 결과를 확인한 뒤 적용을 눌러야 {documentLabel} 편집 필드가 채워집니다. 적용해도
@@ -199,7 +199,7 @@ export function LegalContentProcessorDialog({
 
         <ContentPreview content={content} fallbackTitle={fallbackTitle} />
 
-        <Stack space={3}>
+        <Stack gap={3}>
           <Text size={1} weight="semibold">
             플랫폼별 복사본
           </Text>
