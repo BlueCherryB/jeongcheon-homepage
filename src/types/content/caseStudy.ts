@@ -79,6 +79,13 @@ export type CaseStudyListItem = {
 };
 
 export type CaseStudyDetail = CaseStudyListItem & {
+  /** Case type from Sanity, e.g. "사기", "손해배상". */
+  caseType?: string;
+  /**
+   * Short lines shown first on the detail page. Falls back to the
+   * editor-written list summary; empty when neither was written.
+   */
+  keyPoints: string[];
   articleBody: CaseStudyPortableText;
   useNumberedSectionHeadings: boolean;
   overview: CaseStudyPortableText;

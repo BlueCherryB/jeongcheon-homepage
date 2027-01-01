@@ -179,7 +179,7 @@ function deriveSummary(caseStudy: SanityCaseStudyListItem): string {
   return truncateSummary(summary);
 }
 
-function mapKeywords(keywords: unknown): string[] {
+function mapStringList(keywords: unknown): string[] {
   if (!Array.isArray(keywords)) {
     return [];
   }
@@ -193,7 +193,7 @@ function mapSeo(seo: SanitySeoFields | undefined): CaseStudySeo {
   return {
     title: optionalTrimmedString(seo?.seoTitle),
     description: optionalTrimmedString(seo?.seoDescription),
-    keywords: mapKeywords(seo?.keywords),
+    keywords: mapStringList(seo?.keywords),
     noIndex: typeof seo?.noIndex === "boolean" ? seo.noIndex : false,
   };
 }
@@ -243,11 +243,25 @@ export function mapSanityCaseStudyListItems(
   }, []);
 }
 
+function mapKeyPoints(caseStudy: SanityCaseStudyDetail): string[] {
+  const keyPoints = mapStringList(caseStudy.keyPoints);
+
+  if (keyPoints.length > 0) {
+    return keyPoints;
+  }
+
+  const explicitSummary = optionalTrimmedString(caseStudy.explicitSummary);
+
+  return explicitSummary ? [explicitSummary] : [];
+}
+
 export function mapSanityCaseStudyDetail(
   caseStudy: SanityCaseStudyDetail,
 ): CaseStudyDetail {
   return {
     ...mapSanityCaseStudyListItem(caseStudy),
+    caseType: optionalTrimmedString(caseStudy.caseTypeTitle),
+    keyPoints: mapKeyPoints(caseStudy),
     articleBody: mapPortableTextBlocks(caseStudy.articleBody),
     useNumberedSectionHeadings: caseStudy.useNumberedSectionHeadings === true,
     overview: mapPortableTextBlocks(caseStudy.overview),
@@ -255,7 +269,7 @@ export function mapSanityCaseStudyDetail(
     legalIssuesUseBullets: caseStudy.legalIssuesUseBullets === true,
     response: mapPortableTextBlocks(caseStudy.response),
     outcome: mapPortableTextBlocks(caseStudy.outcome),
-    keywords: mapKeywords(caseStudy.tags),
+    keywords: mapStringList(caseStudy.tags),
     relatedPracticeIds: [],
     relatedCaseSlugs: [],
     seo: mapSeo(caseStudy.seo),

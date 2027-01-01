@@ -1,6 +1,7 @@
 import { attorneyProfile } from "@/data/attorney";
 import { officeContact } from "@/data/contact";
 import { practiceAreas } from "@/data/practice";
+import { buildCasesHref } from "@/lib/cases";
 import { getSanityImageUrl } from "@/lib/cms/sanityImage";
 import { getProductionSiteUrl } from "@/lib/site";
 import type { CaseStudyDetail } from "@/types/content/caseStudy";
@@ -230,8 +231,12 @@ export function buildCaseStudyArticleStructuredData({
         url,
       },
       buildBreadcrumbStructuredData(path, [
-        { name: "\ud648", path: "/" },
-        { name: "\uc218\ud589\uc0ac\ub840", path: "/cases" },
+        { name: "홈", path: "/" },
+        { name: "업무 사례", path: "/cases" },
+        {
+          name: caseStudy.categoryLabel,
+          path: buildCasesHref({ category: caseStudy.category, page: 1 }),
+        },
         { name: caseStudy.title, path },
       ]),
     ],

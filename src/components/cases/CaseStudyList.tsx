@@ -5,34 +5,22 @@ import {
 
 type CaseStudyListProps = {
   caseStudies: CaseStudyCardItem[];
-  showResultColumn?: boolean;
 };
 
-export function CaseStudyList({
-  caseStudies,
-  showResultColumn = true,
-}: CaseStudyListProps) {
-  const hasMixedResultColumns =
-    showResultColumn && caseStudies.some((caseStudy) => caseStudy.category === "advisory");
-
+// Board rows always keep the result column, even when a case (e.g. legal
+// advice) has no result, so every row lines up with the header below.
+export function CaseStudyList({ caseStudies }: CaseStudyListProps) {
   return (
     <div>
-      {!hasMixedResultColumns ? (
-        <div
-          aria-hidden="true"
-          className={[
-            "mb-1 hidden rounded-md border border-[#E3E8EF] bg-white/45 px-10 py-3 text-sm font-semibold text-[#0C1C36] lg:grid lg:gap-8",
-            showResultColumn
-              ? "lg:grid-cols-[120px_minmax(0,1fr)_150px_168px]"
-              : "lg:grid-cols-[120px_minmax(0,1fr)_168px]",
-          ].join(" ")}
-        >
-          <div>분야</div>
-          <div>사건명</div>
-          {showResultColumn ? <div className="text-center">결과</div> : null}
-          <div />
-        </div>
-      ) : null}
+      <div
+        aria-hidden="true"
+        className="mb-1 hidden rounded-md border border-[#E3E8EF] bg-white/45 px-10 py-3 text-sm font-semibold text-[#0C1C36] lg:grid lg:grid-cols-[120px_minmax(0,1fr)_150px_168px] lg:gap-8"
+      >
+        <div>분야</div>
+        <div>사건명</div>
+        <div className="text-center">결과</div>
+        <div />
+      </div>
 
       {caseStudies.length > 0 ? (
         <div className="flex flex-col gap-1.5">

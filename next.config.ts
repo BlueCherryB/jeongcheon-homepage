@@ -9,6 +9,50 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 const productionWorkersDevHost = "^jeongcheon-homepage\\.kchlaw0509\\.workers\\.dev$";
 const productionSiteUrl = "https://jclaw.co.kr";
 
+// The case board used query strings (/cases?category=criminal&page=2) until
+// the category lists moved to static paths (/cases/criminal/page/2). Keys are
+// the old query values; values are the new path segments.
+const legacyCaseCategoryPaths = {
+  criminal: "criminal",
+  civil: "civil",
+  family: "family",
+  advisory: "other",
+} as const;
+
+function buildLegacyCaseListRedirects() {
+  const pageQuery = { type: "query" as const, key: "page", value: "(?<page>[1-9]\\d*)" };
+  const categoryRedirects = Object.entries(legacyCaseCategoryPaths).flatMap(
+    ([queryValue, pathSegment]) => {
+      const categoryQuery = { type: "query" as const, key: "category", value: queryValue };
+
+      return [
+        {
+          source: "/cases",
+          has: [categoryQuery, pageQuery],
+          destination: `/cases/${pathSegment}/page/:page`,
+          permanent: true,
+        },
+        {
+          source: "/cases",
+          has: [categoryQuery],
+          destination: `/cases/${pathSegment}`,
+          permanent: true,
+        },
+      ];
+    },
+  );
+
+  return [
+    ...categoryRedirects,
+    {
+      source: "/cases",
+      has: [pageQuery],
+      destination: "/cases/page/:page",
+      permanent: true,
+    },
+  ];
+}
+
 const nextConfig: NextConfig = {
   async redirects() {
     const fromProductionWorkersDev = {
@@ -31,6 +75,7 @@ const nextConfig: NextConfig = {
         source: "/:first((?!api(?:/|$))[^/]+)/:rest*",
         destination: `${productionSiteUrl}/:first/:rest*`,
       },
+      ...buildLegacyCaseListRedirects(),
     ];
   },
   async headers() {

@@ -2,7 +2,16 @@ import Link from "next/link";
 
 import { Container } from "@/components/ui/Container";
 
-export function CasesPageHero() {
+type CasesPageHeroProps = {
+  title: string;
+  /** Set on a category list; adds the category as the last breadcrumb. */
+  categoryLabel?: string;
+};
+
+const breadcrumbLinkClassName =
+  "hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]";
+
+export function CasesPageHero({ title, categoryLabel }: CasesPageHeroProps) {
   return (
     <section className="overflow-hidden border-b border-[#E3E8EF] bg-[#FAFBFC]">
       <Container className="relative py-16 lg:py-20">
@@ -10,24 +19,37 @@ export function CasesPageHero() {
           <nav aria-label="Breadcrumb" className="text-sm text-[#0C1C36]/70">
             <ol className="flex items-center gap-3">
               <li>
-                <Link
-                  href="/"
-                  className="hover:text-[#8C6A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96A]"
-                >
+                <Link href="/" className={breadcrumbLinkClassName}>
                   Home
                 </Link>
               </li>
               <li aria-hidden="true" className="text-[#8C6A2C]">
                 ›
               </li>
-              <li aria-current="page" className="font-medium text-[#0C1C36]">
-                업무 사례
-              </li>
+              {categoryLabel ? (
+                <>
+                  <li>
+                    <Link href="/cases" className={breadcrumbLinkClassName}>
+                      업무 사례
+                    </Link>
+                  </li>
+                  <li aria-hidden="true" className="text-[#8C6A2C]">
+                    ›
+                  </li>
+                  <li aria-current="page" className="font-medium text-[#0C1C36]">
+                    {categoryLabel}
+                  </li>
+                </>
+              ) : (
+                <li aria-current="page" className="font-medium text-[#0C1C36]">
+                  업무 사례
+                </li>
+              )}
             </ol>
           </nav>
 
           <h1 className="font-chosun mt-7 text-[44px] font-normal leading-tight tracking-[-0.02em] text-[#0C1C36] sm:text-[56px]">
-            업무 사례
+            {title}
           </h1>
           <p className="mt-5 max-w-xl text-base leading-8 text-[#0C1C36]/80 sm:text-lg">
             정천이 의뢰인의 권익을 지키고 최선의 결과를 이끌어낸 사례를 소개합니다.

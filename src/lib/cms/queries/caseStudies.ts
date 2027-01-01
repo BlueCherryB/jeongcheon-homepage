@@ -73,7 +73,10 @@ export const publishedCaseStudyBySlugQuery = `*[
   category,
   result,
   resultDetail,
+  "caseTypeTitle": caseType->title,
   tags,
+  keyPoints,
+  "explicitSummary": summary,
   "summary": ${caseStudySummaryProjection},
   mainImage {
     displayMode,

@@ -181,7 +181,8 @@ export const caseStudy = defineType({
       title: '제목',
       type: 'string',
       group: 'basic',
-      description: '업무 사례 목록과 상세 페이지에 표시되는 제목입니다.',
+      description:
+        "업무 사례 목록과 상세 페이지에 표시되는 제목입니다. '[사건 유형 + 결과] 한 줄 설명' 형식을 권장합니다. 예: [사기 무혐의] 투자금 편취 고소 사건, 기망 의사 부인으로 불송치",
       validation: (Rule) => Rule.max(120).error('제목은 120자 이내로 입력해주세요.'),
     }),
     defineField({
@@ -294,11 +295,34 @@ export const caseStudy = defineType({
           }),
     }),
     defineField({
+      name: 'keyPoints',
+      title: '핵심 요약',
+      type: 'array',
+      group: ['basic', 'simpleWriting'],
+      description:
+        '선택 항목입니다. 상세 페이지 판결문 이미지 아래 \'핵심 요약\' 상자에 표시됩니다. 사건 내용 → 쟁점 → 결과 순으로 2~4줄, 한 줄에 한 문장을 권장합니다. 비워두면 \'목록 요약\'이 대신 표시되고, 둘 다 비어 있으면 상자를 표시하지 않습니다.',
+      of: [
+        defineArrayMember({
+          type: 'string',
+          validation: (Rule) =>
+            Rule.max(160)
+              .error('한 줄은 160자 이내로 입력해주세요.')
+              .custom((value) =>
+                typeof value !== 'string' || value.trim()
+                  ? true
+                  : '빈 줄은 입력할 수 없습니다.',
+              ),
+        }),
+      ],
+      validation: (Rule) => Rule.max(4).error('핵심 요약은 최대 4줄까지 입력할 수 있습니다.'),
+    }),
+    defineField({
       name: 'mainImage',
       title: '대표 이미지',
       type: 'object',
       group: 'basic',
-      description: '홈페이지, 업무 사례 목록, 상세 페이지에 사용할 수 있는 이미지입니다.',
+      description:
+        '상세 페이지 본문 맨 위에 크게 표시됩니다. 판결문·결정문은 당사자 이름·주소·주민등록번호 등 개인정보를 반드시 가린 뒤 올려주세요.',
       fields: [
         defineField({
           name: 'image',

@@ -69,6 +69,10 @@ export type SanityCaseStudyListItem = {
 };
 
 export type SanityCaseStudyDetail = SanityCaseStudyListItem & {
+  caseTypeTitle?: string | null;
+  keyPoints?: string[] | null;
+  /** The editor-written list summary only (no fallback to the body). */
+  explicitSummary?: string | null;
   articleBody?: SanityPortableTextBlock[];
   useNumberedSectionHeadings?: boolean | null;
   overview?: SanityPortableTextBlock[];

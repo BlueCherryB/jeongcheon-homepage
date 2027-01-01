@@ -210,6 +210,12 @@ export async function POST(request: Request): Promise<NextResponse> {
     revalidatePath(path);
   }
 
+  if (documentType === "caseStudy") {
+    // Category lists and their later pages (/cases/criminal/page/2, ...)
+    // change too when a case is added, moved or removed.
+    revalidatePath("/cases", "layout");
+  }
+
   revalidateTag(documentCacheTags[documentType], { expire: 0 });
 
   return jsonResponse({
