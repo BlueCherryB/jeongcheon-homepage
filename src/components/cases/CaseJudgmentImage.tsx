@@ -38,9 +38,12 @@ export function CaseJudgmentImage({ caseStudy }: CaseJudgmentImageProps) {
             alt={image.alt}
             width={asset.width}
             height={asset.height}
-            sizes="(min-width: 1024px) 680px, calc(100vw - 72px)"
+            sizes="(min-width: 1024px) 810px, calc(100vw - 74px)"
             priority
-            className="h-auto max-h-[1000px] w-auto max-w-full border border-[#E3E8EF] bg-white shadow-[0_8px_24px_rgba(12,28,54,0.08)]"
+            className="h-auto w-full border border-[#E3E8EF] bg-white shadow-[0_8px_24px_rgba(12,28,54,0.08)]"
+            // Fill the frame, but never beyond the upload's own pixel width,
+            // so small scans are not blurred by upscaling.
+            style={{ maxWidth: `${asset.width}px` }}
           />
         </div>
       ) : (
